@@ -1,0 +1,46 @@
+---
+import { Icon } from "astro-icon/components";
+
+export type Props = Omit<Parameters<typeof Icon>[0], "width" | "height"> & {
+    size?: "icon" | "emoji" | number | string;
+};
+
+const { size = "icon", class: clazz, ...props } = Astro.props;
+
+let ariaHidden: "true" | undefined = undefined;
+if (!props.title) {
+    ariaHidden = "true";
+}
+
+let resolvedClass = undefined;
+let resolvedSize = "";
+if (size === "icon") {
+    resolvedSize = "1.5em";
+    resolvedClass = "icon";
+} else if (size === "emoji") {
+    resolvedSize = "1.2em";
+    resolvedClass = "emoji";
+} else if (typeof size === "number") {
+    resolvedSize = `${size}px`;
+} else {
+    resolvedSize = size;
+}
+---
+
+<Icon aria-hidden={ariaHidden} width={resolvedSize} height={resolvedSize} class:list={[clazz, resolvedClass]} {...props} />
+
+<style>
+    .emoji,
+    .icon {
+        display: inline-block;
+        line-height: 0;
+    }
+
+    .emoji {
+        vertical-align: text-bottom;
+    }
+
+    .icon {
+        vertical-align: -0.4em;
+    }
+</style>

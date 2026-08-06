@@ -1,0 +1,11 @@
+---
+import NotFound from "@sqky-one/common/components/NotFound.astro";
+import { pageName } from "@sqky-one/common/lib/not-found";
+import WritingPage from "@sqky-one/writing/layouts/WritingPage.astro";
+---
+
+<WritingPage pageName={pageName} desc="This entry does not exist!">
+    <Fragment slot="page-title">ERROR</Fragment>
+
+    <NotFound />
+</WritingPage>
