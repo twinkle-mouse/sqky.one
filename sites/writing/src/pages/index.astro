@@ -1,0 +1,86 @@
+---
+import Details from "@sqky-one/common/components/Details.astro";
+import EmojiWrapper from "@sqky-one/common/components/EmojiWrapper.astro";
+import InputSearch from "@sqky-one/common/components/InputSearch.astro";
+import LargeSection from "@sqky-one/common/layouts/LargeSection.astro";
+import Section from "@sqky-one/common/layouts/Section.astro";
+import RssIcon from "@sqky-one/writing/components/RssIcon.astro";
+import Welcome from "@sqky-one/writing/components/Welcome.mdx";
+import WritingEntries from "@sqky-one/writing/components/WritingEntries.astro";
+import WritingControls from "@sqky-one/writing/layouts/WritingControls.astro";
+import WritingPage from "@sqky-one/writing/layouts/WritingPage.astro";
+import { getAllTags, getValidWritingEntires } from "@sqky-one/writing/lib/content";
+import { siteDesc } from "@sqky-one/writing/lib/page";
+
+const entries = await getValidWritingEntires();
+const tags = await getAllTags();
+---
+
+<WritingPage pageName="Home" desc={siteDesc}>
+    <Fragment slot="page-title">Stardew Library</Fragment>
+
+    <LargeSection>
+        <p class="icons">
+            <a href="/rss.xml">
+                <RssIcon data-glow="true" />
+                Subscribe to RSS
+            </a>
+        </p>
+        <style>
+            .icons {
+                padding-inline: 1.5rem;
+                font-size: 1.5rem;
+            }
+
+            .icons > a {
+                display: inline-block;
+            }
+        </style>
+
+        <Section>
+            <EmojiWrapper>
+                <Welcome />
+            </EmojiWrapper>
+        </Section>
+
+        <Section>
+            <h2>
+                <i>Entry Filters</i>
+            </h2>
+
+            <p>
+                <i>Entries are tagged to the best of my organisation. You can filter the entries by their tags in the menu below.</i>
+                <br />
+                <i>If you have any suggestions for tags, please let me know!</i>
+            </p>
+
+            <Details summary="List of all tags">
+                <div>
+                    <div class="js-necessary">
+                        <InputSearch id="writings-tags-search-input" target="writings-tags">
+                            Search tags by name:
+                        </InputSearch>
+                    </div>
+
+                    <ul id="writings-tags">
+                        {tags.map(([tag, count]) => (
+                            <li data-search-value={tag}>
+                                <a href={encodeURI(`/tag/${tag}`)}>{tag}</a> ({count})
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </Details>
+        </Section>
+
+        <WritingControls showExample />
+    </LargeSection>
+
+    <LargeSection>
+        <Section>
+            <h2>Entries</h2>
+
+            <WritingEntries entries={entries} />
+        </Section>
+    </LargeSection>
+</WritingPage>

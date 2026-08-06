@@ -1,0 +1,15 @@
+---
+import Icon, { type Props as P } from "@sqky-one/common/components/Icon.astro";
+
+export type Props = Omit<P, "name">;
+const { class: clazz, ...props } = Astro.props;
+---
+
+<Icon {...props} class:list={[clazz, "ao3-icon"]} name="logo/ao3" />
+
+<style>
+    .ao3-icon {
+        color: #ff0000;
+        margin-right: 0.4em;
+    }
+</style>

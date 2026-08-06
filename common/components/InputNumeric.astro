@@ -1,0 +1,11 @@
+---
+import Input, { type Props as P } from "./Input.astro";
+
+export type Props = Omit<P, "type">;
+
+const { ...props } = Astro.props;
+---
+
+<Input type="number" {...props}>
+    <slot />
+</Input>

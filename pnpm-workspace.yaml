@@ -1,0 +1,9 @@
+allowBuilds:
+    "@parcel/watcher": false
+    esbuild: false
+minimumReleaseAge: 0
+packages:
+    - common
+    - sites/*/src
+ignoreWorkspaceRootCheck: true
+linkWorkspacePackages: true

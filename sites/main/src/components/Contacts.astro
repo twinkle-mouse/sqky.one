@@ -1,0 +1,12 @@
+---
+import PublicTextFile from "@sqky-one/common/components/PublicTextFile.astro";
+import Section from "@sqky-one/common/layouts/Section.astro";
+
+import ContactsContent from "./md/Contacts.mdx";
+---
+
+<Section id="contacts">
+    <ContactsContent />
+
+    <PublicTextFile src="pubkey.asc" summary="my PGP public key" />
+</Section>

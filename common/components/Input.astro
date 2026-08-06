@@ -1,0 +1,160 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import Icon from "./Icon.astro";
+
+export type Props = HTMLAttributes<"input"> & {
+    labelProps?: HTMLAttributes<"label">;
+    id: string;
+    iconName?: string;
+    shouldSaveValue?: boolean;
+};
+
+const { id, iconName, shouldSaveValue = false, class: clazz, labelProps, ...props } = Astro.props;
+
+const slot = await Astro.slots.render("default");
+
+if (!slot) {
+    throw Error("Input must have text children!");
+}
+
+if (shouldSaveValue && !props.name) {
+    throw Error("Input must have `name` if `shouldSaveValue` is set");
+}
+---
+
+<label for={id} {...labelProps}>
+    {iconName && (
+        <>
+            <span class="input-icon">
+                <Icon size="0.75em" name={iconName} />
+            </span>{" "}
+        </>
+    )}
+    <span class="input-text" set:html={slot.trim()} />
+    <input id={id} {...props} class:list={[shouldSaveValue && "input-auto-save-value", clazz]} />
+</label>
+
+<style>
+    label {
+        display: inline-block;
+    }
+
+    input,
+    label > .input-text {
+        display: inline-block;
+
+        vertical-align: middle;
+        font-family: var(--sans);
+        text-decoration: underline solid 1px;
+        text-underline-offset: 15%;
+
+        color: var(--buttonTextColor);
+    }
+</style>
+
+<style lang="scss">
+    @mixin button-style($type) {
+        input[type="#{$type}"] {
+            width: 0px;
+            height: 0px;
+            opacity: 0;
+        }
+
+        label:has(> input[type="#{$type}"]) {
+            user-select: none;
+            cursor: pointer;
+
+            padding-block: 0.2rem;
+            margin-right: 0.35rem;
+        }
+
+        input[type="#{$type}"]:hover,
+        input[type="#{$type}"]:focus-visible,
+        label:has(> input[type="#{$type}"]:hover) > .input-text,
+        label:has(> input[type="#{$type}"]:focus-visible) > .input-text {
+            color: var(--buttonHoverTextColor);
+        }
+
+        input[type="#{$type}"]:active,
+        label:has(> input[type="#{$type}"]:active) > .input-text {
+            color: var(--buttonActiveTextColor);
+        }
+
+        label:has(> input[type="#{$type}"]:focus-visible) {
+            outline: 2px solid var(--focusColor);
+        }
+    }
+
+    @mixin text-style($type) {
+        input[type="#{$type}"] {
+            color: var(--textColor);
+            text-decoration: none;
+
+            background-color: var(--buttonBgColor);
+            outline: 1px solid var(--buttonBorderColor);
+        }
+
+        label:has(> input[type="#{$type}"]) {
+            width: fit-content;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 0.5em;
+            margin-block: 1em;
+        }
+
+        input[type="#{$type}"]:focus-visible {
+            outline: 2px solid var(--focusColor);
+        }
+    }
+
+    @include button-style("radio");
+    @include button-style("checkbox");
+
+    @include text-style("text");
+    @include text-style("search");
+    @include text-style("number");
+</style>
+
+<style>
+    label > .input-icon {
+        display: inline-flex;
+
+        width: 1.6em;
+        height: 1.6em;
+
+        justify-content: center;
+        align-items: center;
+
+        vertical-align: middle;
+
+        border-radius: 9999px;
+        border: 0.3em solid;
+
+        background-color: var(--inputBgColor);
+        border-color: var(--inputBorderColor);
+        color: transparent;
+    }
+
+    label:has(> input:checked) > .input-icon {
+        background-color: var(--inputActiveBgColor);
+        border-color: var(--inputActiveBorderColor);
+        color: #000;
+    }
+
+    label:has(> input:hover) > .input-icon,
+    label:has(> input:focus-visible) > .input-icon {
+        background-color: var(--inputHoverBgColor);
+        border-color: var(--inputHoverBorderColor);
+    }
+
+    label:has(> input:active) > .input-icon {
+        background-color: var(--inputActiveBgColor);
+        border-color: var(--inputActiveBorderColor);
+    }
+</style>
+
+{
+    // input-auto-save-value implementation is in CommonPage
+}
