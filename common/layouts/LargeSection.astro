@@ -1,26 +1,16 @@
 ---
-import type { HTMLAttributes } from "astro/types";
+import type { HTMLAttributes, HTMLTag } from "astro/types";
 
-export type SectionType = "section" | "article";
+export type Props<Tag extends HTMLTag = "div"> = {
+    type?: Tag;
+} & HTMLAttributes<Tag>;
 
-export type Props = HTMLAttributes<"div"> & {
-    type?: SectionType;
-};
-
-const { type: ty, class: cls, ...props } = Astro.props;
+const { type: Element = "div", class: cls, ...props } = Astro.props;
 ---
 
-{(!ty || ty == "section") && (
-    <section class:list={["large-section", cls]} {...props}>
+<Element class:list={["large-section", cls]} {...props}>
         <slot />
-    </section>
-)}
-
-{ty === "article" && (
-    <article class:list={["large-section", cls]} {...props}>
-        <slot />
-    </article>
-)}
+</Element>
 
 <style>
     .large-section {
