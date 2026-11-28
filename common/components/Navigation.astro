@@ -2,10 +2,7 @@
 import EmojiWrapper from "./EmojiWrapper.astro";
 import Icon from "./Icon.astro";
 
-let pageLinks = undefined;
-if (Astro.slots.has("nav:page-links")) {
-    pageLinks = (await Astro.slots.render("nav:page-links")).trim();
-}
+const pageLinks = (await Astro.slots.render("nav:page-links"))?.trim();
 ---
 
 <nav id="nav">

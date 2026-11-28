@@ -48,6 +48,10 @@ if (!thumbnail.type) {
 const canonicalUrl = new URL(Astro.url.pathname + Astro.url.search, Astro.site ?? Astro.url);
 
 const footer = await Astro.slots.render("page-footer");
+const pageTitle = (await Astro.slots.render("page-title"))?.trim();
+if (!pageTitle) {
+    Astro.logger.warn(`Slot "page-title" missing from ${Astro.originPathname}. Remember to create a h1 somewhere else!`);
+}
 ---
 
 <!doctype html>
@@ -139,9 +143,7 @@ ${colorsCss}
             <slot name="nav" />
 
             <main {...props} id="maincontent">
-                <h1 id="page-title">
-                    <slot name="page-title" />
-                </h1>
+                {pageTitle && <h1 id="page-title" set:html={pageTitle} />}
 
                 <slot />
             </main>
