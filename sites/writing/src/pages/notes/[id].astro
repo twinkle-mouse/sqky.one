@@ -33,7 +33,9 @@ const { headings } = renderResult;
 
     <Fragment slot="page-title">{entry.data.title}</Fragment>
 
-    <WritingControls />
+    <header>
+        <WritingControls />
+    </header>
 
     <WritingContent entry={entry} renderResult={renderResult} />
 </WritingPage>

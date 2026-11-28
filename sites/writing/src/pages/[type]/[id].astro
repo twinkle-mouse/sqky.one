@@ -58,54 +58,58 @@ const { headings } = renderResult;
 
     <Fragment slot="page-title">{entry.data.title}</Fragment>
 
-    <Section>
-        <h2>
-            <i>Other Formats</i>
-        </h2>
-        <ul class="formats-list">
-            {entry.data.ao3 && (
-                <li>
-                    <AO3Icon />
-                    <a href={`https://archiveofourown.org/works/${entry.data.ao3}`}>
-                        <abbr title="Archive of Our Own">AO3</abbr>
-                    </a>
-                </li>
-            )}
-            {!entry.data.web && (
-                <li>
-                    <FileIcon name="epub" />
-                    <a href={`/writings/${entry.id}.epub`}>EPub</a>
-                </li>
-            )}
-            <li>
-                <RssIcon />
-                <a href="/rss.xml">RSS (entire feed)</a>
-            </li>
-        </ul>
-
-        <style>
-            .formats-list {
-                margin-top: 1.3em;
-                margin-bottom: 1em;
-            }
-
-            .formats-list > li {
-                margin-block: 0.25em;
-            }
-        </style>
-    </Section>
-
-    <div class="top-panel">
-        <Section class="info">
+    <header>
+        <Section>
             <h2>
-                <i>Information</i>
+                <i>Other Formats</i>
             </h2>
+            <ul class="formats-list">
+                {entry.data.ao3 && (
+                    <li>
+                        <AO3Icon />
+                        <a href={`https://archiveofourown.org/works/${entry.data.ao3}`}>
+                            <abbr title="Archive of Our Own">AO3</abbr>
+                        </a>
+                    </li>
+                )}
+                {!entry.data.web && (
+                    <li>
+                        <FileIcon name="epub" />
+                        <a href={`/writings/${entry.id}.epub`}>EPub</a>
+                    </li>
+                )}
+                <li>
+                    <RssIcon />
+                    <a href="/rss.xml">RSS (entire feed)</a>
+                </li>
+            </ul>
 
-            <WritingDetails entry={entry} isInList={false} />
+            <style>
+                .formats-list {
+                    margin-top: 1.3em;
+                    margin-bottom: 1em;
+                }
+
+                .formats-list > li {
+                    margin-block: 0.25em;
+                }
+            </style>
         </Section>
 
-        {entry.data.cover && <Picture class="cover-art-img" src={entry.data.cover} alt={coverArtAlt(entry)} pictureAttributes={{ class: "cover-art" }} />}
-    </div>
+        <div class="top-panel">
+            <Section class="info">
+                <h2>
+                    <i>Information</i>
+                </h2>
+
+                <WritingDetails entry={entry} isInList={false} />
+            </Section>
+
+            {entry.data.cover && <Picture class="cover-art-img" src={entry.data.cover} alt={coverArtAlt(entry)} pictureAttributes={{ class: "cover-art" }} />}
+        </div>
+
+        <WritingControls />
+    </header>
 
     <style>
         .top-panel {
@@ -173,8 +177,6 @@ const { headings } = renderResult;
             }
         }
     </style>
-
-    <WritingControls />
 
     <WritingContent entry={entry} renderResult={renderResult} />
 </WritingPage>
