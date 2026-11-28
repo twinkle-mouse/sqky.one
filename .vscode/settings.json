@@ -7,7 +7,21 @@
         "typescriptreact" // Enable .tsx
     ],
     "files.exclude": {
+        "**/node_modules/**": true
+    },
+    "search.exclude": {
+        "typings/": true,
+        ".vscode/": true,
+        ".github/": true,
         "noto-emoji/": true,
-        "node_modules/": true
+        "**/.editorconfig": true,
+        "**/.gitignore": true,
+        "**/.gitmodules": true,
+        "**/pnpm-lock.yaml": true,
+        "**/pnpm-workspace.yaml": true,
+        "**/*.sh": true,
+        "**/*.asc": true,
+        "**/*.txt": true,
+        "**/*.svg": true
     }
 }
