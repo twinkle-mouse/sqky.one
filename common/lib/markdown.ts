@@ -1,14 +1,7 @@
 import type { SatteriProcessorOptions } from "@astrojs/markdown-satteri";
 
 import hastCleanBreaks from "./hast-clean-breaks";
-import fileImportDirective from "./mdast-file-import-directive";
-import hardBreaks from "./mdast-hard-breaks";
-import plainDirectives from "./mdast-plain-directives";
-import preserveBlankSpace from "./mdast-preserve-blank-space";
-import pronouns from "./mdast-pronouns";
-import sampDirective from "./mdast-samp-directive";
-import sectionize, { type Options as SectionizeOptions } from "./mdast-sectionize";
-import textDirectivesAsPlaintext from "./mdast-text-directives-as-plaintext";
+import hastEscapeLtGt from "./hast-escape-lt-gt";
 
 export type Options = {
     sectionize: SectionizeOptions;
@@ -27,7 +20,7 @@ export function createMarkdownConfig(options: Options = { sectionize: { maxDepth
             // do it last
             hardBreaks,
         ],
-        hastPlugins: [hastCleanBreaks],
+        hastPlugins: [hastCleanBreaks, hastEscapeLtGt],
         features: {
             subscript: true,
             superscript: true,
