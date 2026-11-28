@@ -49,15 +49,17 @@ import MainPage from "@sqky-one/main/layouts/MainPage.astro";
             <Quotes />
         </LargeSection>
 
-        <LargeSection id="gadgets">
+        <LargeSection type="section" id="gadgets">
             <h2 id="heading">Gadgets</h2>
 
             <div>
-                <ColorCards />
+                <Section class="text-center">
+                    <ColorCards />
+                </Section>
             </div>
 
             <div class="js-inherit">
-                <Section>
+                <Section class="text-center">
                     <Nowplaying />
                 </Section>
             </div>

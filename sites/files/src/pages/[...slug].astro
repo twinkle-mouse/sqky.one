@@ -97,34 +97,36 @@ const fullUrl = `/${urlPaths.map(decodeURI).join("/")}/`.replaceAll("//", "/");
     </Fragment>
 
     <LargeSection>
-        <div class="nav-path">
-            <a href="/">/</a>
+        <header>
+            <div class="nav-path">
+                <a href="/">/</a>
 
-            {urlPaths.map((path, index) => {
-                return (
-                    <Fragment>
-                        <a href={getUrl(path, index)}>{decodeURI(path)}/</a>
-                    </Fragment>
-                );
-            })}
-        </div>
+                {urlPaths.map((path, index) => {
+                    return (
+                        <Fragment>
+                            <a href={getUrl(path, index)}>{decodeURI(path)}/</a>
+                        </Fragment>
+                    );
+                })}
+            </div>
 
-        <style>
-            .nav-path {
-                font-size: 1.3rem;
-                margin-inline: 1rem;
-                margin-block: 1.5rem;
-            }
+            <style>
+                .nav-path {
+                    font-size: 1.3rem;
+                    margin-inline: 1rem;
+                    margin-block: 1.5rem;
+                }
 
-            .nav-path > a {
-                margin-inline: 0.1rem;
-            }
-        </style>
+                .nav-path > a {
+                    margin-inline: 0.1rem;
+                }
+            </style>
 
-        <p class="sr-only">{sortAltText}</p>
-        <p class="sr-only">Visit the links in the table header to change sorting type and direction.</p>
+            <p class="sr-only">{sortAltText}</p>
+            <p class="sr-only">Visit the links in the table header to change sorting type and direction.</p>
+        </header>
 
-        <Section id="files-list">
+        <Section type="div" id="files-list">
             <div class="files-table">
                 <table>
                     <thead>
