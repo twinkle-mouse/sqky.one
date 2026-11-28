@@ -94,6 +94,10 @@ export default function plugin(options: Options = {}) {
     return defineMdastPlugin({
         name: "sectionize",
         heading(node, ctx) {
+            if (ctx.data.astro?.frontmatter["sectionize"] === false) {
+                return;
+            }
+
             if (!isSectionHeading(node, maxDepth)) {
                 return;
             }
