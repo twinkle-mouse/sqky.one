@@ -8,7 +8,7 @@ import { defineCollection } from "astro:content";
 const projectRoot = process.cwd();
 
 const NOTO_EMOJI = path.join(projectRoot, "noto-emoji");
-const WRITING_ENTRIES = path.join(projectRoot, "writing-entries");
+const WRITING_ENTRIES = path.join(projectRoot, "common", "writing-entries");
 
 const defaultWritingDescription = "(no description)";
 
