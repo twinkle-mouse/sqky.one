@@ -9,7 +9,7 @@ const { type: Element = "div", class: cls, ...props } = Astro.props;
 ---
 
 <Element class:list={["large-section", cls]} {...props}>
-        <slot />
+    <slot />
 </Element>
 
 <style>
@@ -26,11 +26,7 @@ const { type: Element = "div", class: cls, ...props } = Astro.props;
         margin-block: 1rem;
     }
 
-    .large-section > :global(h2),
-    .large-section > :global(h3),
-    .large-section > :global(h4),
-    .large-section > :global(h5),
-    .large-section > :global(h6) {
+    .large-section > :global(:is(h2, h3, h4, h5, h6)) {
         text-align: center;
         margin-top: 0.5em;
         margin-bottom: 0.2em;
