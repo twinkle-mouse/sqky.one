@@ -1,5 +1,9 @@
 {
     "extends": "astro/tsconfigs/strict",
-    "include": [".astro/types.d.ts", "typings/*.d.ts", "**/*"],
-    "exclude": ["**/dist"]
+    "include": [".astro/types.d.ts", "typings/*.d.ts", "**/*", "writing-entries/**/*"],
+    "exclude": ["**/dist"],
+    "mdx": {
+        "checkMdx": true,
+        "plugins": ["remark-gfm", "remark-directive"]
+    }
 }
