@@ -2,18 +2,16 @@
 import nowplaying from "@sqky-one/common/assets/nowplaying.html";
 ---
 
-<section class="text-center">
-    <h3>what’s popping !?</h3>
-    <p>(it shows whatever i’m listening to on my computer!!!)</p>
+<h3>what’s popping !?</h3>
+<p>(it shows whatever i’m listening to on my computer!!!)</p>
 
-    <div class="nowplaying-container js-necessary">
-        <div class="nowplaying">
-            <div id="nowplaying-widget">
-                <template shadowrootmode="open" set:html={nowplaying({})} />
-            </div>
+<div class="nowplaying-container js-necessary">
+    <div class="nowplaying">
+        <div id="nowplaying-widget">
+            <template shadowrootmode="open" set:html={nowplaying({})} />
         </div>
     </div>
-</section>
+</div>
 
 <style>
     .nowplaying-container {
