@@ -18,9 +18,9 @@ const entries = (await getWritingEntries()).filter((entry) => entry.data.tags.in
 ---
 
 <WritingPage pageName={`Tag View - '${tag}'`} desc="">
-    <Fragment slot="page-title">
+    <span slot="page-title">
         Entires tagged '<i>{tag}</i>'
-    </Fragment>
+    </span>
 
     <WritingControls hidden />
 
