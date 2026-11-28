@@ -2,6 +2,7 @@
 import LargeSection from "@sqky-one/common/layouts/LargeSection.astro";
 import Section from "@sqky-one/common/layouts/Section.astro";
 import WritingEntries from "@sqky-one/writing/components/WritingEntries.astro";
+import WritingControls from "@sqky-one/writing/layouts/WritingControls.astro";
 import WritingPage from "@sqky-one/writing/layouts/WritingPage.astro";
 import { getAllTags, getWritingEntries } from "@sqky-one/writing/lib/content";
 
@@ -20,6 +21,8 @@ const entries = (await getWritingEntries()).filter((entry) => entry.data.tags.in
     <Fragment slot="page-title">
         Entires tagged '<i>{tag}</i>'
     </Fragment>
+
+    <WritingControls hidden />
 
     <LargeSection>
         <Section>
