@@ -272,12 +272,14 @@ const pageLinks = (await Astro.slots.render("nav:page-links"))?.trim();
 
 <style>
     .back-to-top-icon {
+        box-sizing: content-box;
+
         display: flex;
         align-items: center;
         justify-content: center;
 
         background-color: var(--buttonBgColor);
-        outline: 2px dashed var(--buttonBorderColor);
+        border: 2px dashed var(--buttonBorderColor);
         border-radius: 50%;
 
         width: 48px;
