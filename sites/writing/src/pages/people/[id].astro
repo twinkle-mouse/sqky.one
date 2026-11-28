@@ -1,6 +1,7 @@
 ---
 import LargeSection from "@sqky-one/common/layouts/LargeSection.astro";
 import Section from "@sqky-one/common/layouts/Section.astro";
+import WritingControls from "@sqky-one/writing/layouts/WritingControls.astro";
 import WritingPage from "@sqky-one/writing/layouts/WritingPage.astro";
 import { htmlToOneLinerText, renderMd, renderWritingFrontmatterMd } from "@sqky-one/writing/lib/content";
 import { getCollection, getEntry } from "astro:content";
@@ -37,6 +38,8 @@ let descHtml = renderMd(entry.body);
 
 <WritingPage pageName={entry.data.name} desc={htmlToOneLinerText(entry.data.description)}>
     <Fragment slot="page-title">Profile — {entry.data.name}</Fragment>
+
+    <WritingControls hidden />
 
     <LargeSection>
         <Section>

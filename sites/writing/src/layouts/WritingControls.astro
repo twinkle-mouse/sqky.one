@@ -6,15 +6,16 @@ import InputRadio from "@sqky-one/common/components/InputRadio.astro";
 import InputText from "@sqky-one/common/components/InputText.astro";
 import Section from "@sqky-one/common/layouts/Section.astro";
 import ExampleWriting from "@sqky-one/writing/components/ExampleWriting.mdx";
+import type { HTMLAttributes } from "astro/types";
 
 export type Props = {
     showExample?: boolean;
-};
+} & HTMLAttributes<"section">;
 
-const { showExample = false } = Astro.props;
+const { showExample = false, class: clazz, ...props } = Astro.props;
 ---
 
-<Section class="js-necessary">
+<Section class:list={["js-necessary", clazz]} {...props}>
     <h2>
         <i>Controls</i>
     </h2>
