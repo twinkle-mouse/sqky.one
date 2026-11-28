@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 import type { AstroUserConfig } from "astro";
 import { defineConfig, envField } from "astro/config";
 import type { MarkdownProcessor } from "astro/markdown";
+import AutoImport from "astro-auto-import";
 import compressor from "astro-compressor";
 import icon from "astro-icon";
 
@@ -107,6 +108,9 @@ export default defineConfig({
 
     integrations: [
         ...(config.integrations || []),
+        AutoImport({
+            imports: ["@sqky-one/common/components/Details.astro", "@sqky-one/common/components/Picture.astro", "@sqky-one/common/components/Icon.astro"],
+        }),
         mdx({}),
         icon({
             iconDir: path.join(projectRoot, "common", "icons"),

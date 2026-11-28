@@ -59,6 +59,7 @@
         "@sqky-one/writing": "workspace:*",
         "@wordpress/wordcount": "5.2.0",
         "astro": "^7.4.13",
+        "astro-auto-import": "^0.6.0",
         "astro-compressor": "^2.0.1",
         "astro-icon": "1.2.0",
         "astro-seo": "^1.2.0",
