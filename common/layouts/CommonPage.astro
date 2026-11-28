@@ -413,6 +413,15 @@ ${colorsCss}
         color: var(--linkHoverColor);
     }
 
+    a:focus-visible {
+        outline: unset;
+    }
+
+    :not(:is(h1, h2, h3, h4, h5, h6)) > a:focus-visible,
+    :is(h1, h2, h3, h4, h5, h6):has(> a:focus-visible) {
+        outline: 2px solid var(--focusColor);
+    }
+
     p {
         margin-block: 1.1em;
     }
@@ -633,10 +642,6 @@ ${colorsCss}
         color: var(--buttonActiveTextColor);
         background-color: var(--buttonActiveBgColor);
         border-color: var(--buttonActiveBorderColor);
-    }
-
-    a:focus-visible {
-        outline: 2px solid var(--focusColor);
     }
 
     img:focus-visible,
