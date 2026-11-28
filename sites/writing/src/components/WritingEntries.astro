@@ -25,7 +25,7 @@ type Props = {
                     .filter((v) => !!v)
                     .join(" ")}
             >
-                <div class="entry-header">
+                <header class="entry-header">
                     <h3 class="entry-title" id={`${entry.id}-title`}>
                         <a href={encodeURI(`/${entry.collection}/${entry.id}`)}>{entry.data.title}</a>
                     </h3>
@@ -33,7 +33,7 @@ type Props = {
                     <div class="entry-date">
                         {
                             <div id={`${entry.id}-release-date`}>
-                                Published{" "}
+                                <abbr title="Published">Pub</abbr>{" "}
                                 <time datetime={entry.data.date.toISOString()} title={readableDateFmt.format(entry.data.date)}>
                                     {displayDateFmt.format(entry.data.date)}
                                 </time>
@@ -41,18 +41,18 @@ type Props = {
                         }
                         {entry.data.mdate && (
                             <div id={`${entry.id}-modified-date`}>
-                                Modified{" "}
+                                <abbr title="Modified">Mod</abbr>{" "}
                                 <time datetime={entry.data.mdate.toISOString()} title={readableDateFmt.format(entry.data.mdate)}>
                                     {displayDateFmt.format(entry.data.mdate)}
                                 </time>
                             </div>
                         )}
                     </div>
-                </div>
+                </header>
 
-                <div class="entry-desc-container">
-                    <div class="entry-desc" id={`${entry.id}-description`}>
-                        <WritingDescription entry={entry} />
+                <div class="entry-description">
+                    <div class="entry-description-text">
+                        <WritingDescription entry={entry} id={`${entry.id}-description`} />
                     </div>
 
                     {entry.data.cover && (
@@ -60,22 +60,22 @@ type Props = {
                     )}
                 </div>
 
-                <div class="entry-details">
+                <footer class="entry-footer">
                     <WritingDetails entry={entry} isInList={true} />
-                </div>
+                </footer>
             </article>
         </EmojiWrapper>
     ))}
 
     <style>
-        .entry-desc-container {
+        .entry-description {
             display: flex;
             flex-direction: row;
             flex-wrap: wrap-reverse;
             justify-content: center;
         }
 
-        .entry-desc {
+        .entry-description-text {
             max-width: 100%;
             flex: 1;
         }
@@ -113,8 +113,9 @@ type Props = {
         }
 
         @media (max-width: 640px) {
-            .entry-desc {
+            .entry-description-text {
                 flex: none;
+                width: 100%;
             }
 
             .cover-art {
@@ -153,18 +154,18 @@ type Props = {
         .entry-header {
             display: flex;
             justify-content: space-between;
-            align-items: start;
+            flex-wrap: nowrap;
+            align-items: center;
             margin-bottom: 1rem;
         }
 
         .entry-title {
+            width: max-content;
             padding: 0;
             margin: 0;
             border: none;
 
             font-size: 1.55rem;
-
-            width: fit-content;
         }
 
         .entry-title a {
@@ -172,17 +173,9 @@ type Props = {
             font-style: italic;
         }
 
-        @media (max-width: 640px) {
-            .entry-title {
-                font-size: 1.3rem;
-            }
-        }
-
         .entry-date {
             width: max-content;
-            margin-left: 0.7rem;
-            margin-top: 0.2rem;
-
+            margin-left: 1.4em;
             text-align: right;
             text-wrap: nowrap;
 
@@ -197,8 +190,22 @@ type Props = {
             color: var(--lavender200);
         }
 
-        .entry-details {
+        .entry-footer {
             font-size: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            .entry-title {
+                font-size: 1.2rem;
+            }
+
+            .entry-date {
+                font-size: 0.7rem;
+            }
+
+            .entry-date time {
+                font-size: 0.65rem;
+            }
         }
     </style>
 </div>

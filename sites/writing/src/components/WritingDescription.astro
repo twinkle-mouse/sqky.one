@@ -1,17 +1,18 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { CollectionEntry } from "astro:content";
 
-type Props = {
-    entry: CollectionEntry<"writings">;
-};
+export type Props = {
+    entry: CollectionEntry<"writings" | "notes">;
+} & HTMLAttributes<"div">;
 
-const { entry } = Astro.props;
+const { entry, ...props } = Astro.props;
 ---
 
-<div class="entry-description" set:html={entry.data.description} />
+<div {...props} set:html={entry.data.description} />
 
 <style>
-    .entry-description {
+    div {
         font-family: var(--sans);
         font-style: italic;
         white-space: pre-line;
