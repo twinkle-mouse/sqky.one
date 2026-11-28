@@ -1,9 +1,9 @@
 import { getContainerRenderer } from "@astrojs/mdx/container-renderer";
-import WritingContent from "@sqky-one/writing/layouts/WritingContent.astro";
+import WritingContent, { type Props as WritingContentProps } from "@sqky-one/writing/layouts/WritingContent.astro";
 import { count } from "@wordpress/wordcount";
 import { experimental_AstroContainer } from "astro/container";
 import { loadRenderers } from "astro:container";
-import { type CollectionEntry, getCollection, type RenderResult } from "astro:content";
+import { type CollectionEntry, getCollection } from "astro:content";
 import { Node, NodeType, parse } from "node-html-parser";
 import sanitizeHtml, { type Attributes, type IOptions as SanitizeHtmlConfig, type Tag } from "sanitize-html";
 
@@ -115,8 +115,8 @@ export function htmlToTextContent(content: string | undefined | null) {
     return text.trim();
 }
 
-export async function countWords(renderResult: RenderResult, writingId: string) {
-    const body = htmlToTextContent(await container.renderToString(WritingContent, { props: { renderResult, writingId } }));
+export async function countWords(props: WritingContentProps) {
+    const body = htmlToTextContent(await container.renderToString(WritingContent, { props }));
 
     return count(body, "words", {});
 }

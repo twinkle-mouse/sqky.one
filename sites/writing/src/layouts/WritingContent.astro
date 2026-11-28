@@ -6,15 +6,16 @@ import LargeSection from "@sqky-one/common/layouts/LargeSection.astro";
 import Section from "@sqky-one/common/layouts/Section.astro";
 import { components } from "@sqky-one/writing/lib/render";
 import type { RenderResult } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 
 import WritingBranches from "./WritingBranches.astro";
 
-type Props = {
+export type Props = {
+    entry: CollectionEntry<"writings" | "notes">;
     renderResult: RenderResult;
-    writingId: string;
 };
 
-const { renderResult, writingId } = Astro.props;
+const { entry, renderResult } = Astro.props;
 const { Content, headings } = renderResult;
 ---
 
@@ -39,10 +40,8 @@ const { Content, headings } = renderResult;
     </style>
 
     <div id="content">
-        <slot />
-
         <EmojiWrapper isContentful={true}>
-            <WritingBranches writingId={writingId}>
+            <WritingBranches writingId={entry.id}>
                 {headings.length == 0 ? (
                     <Section>
                         <Content components={components} />
