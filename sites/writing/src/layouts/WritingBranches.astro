@@ -421,6 +421,25 @@ async function processNode(root: Node) {
             }
         }
     }
+
+    #writing-entry:has(.branch-element) {
+        margin-bottom: 130vh;
+    }
+
+    #writing-entry:has(.branch-element)::after {
+        position: absolute;
+        display: block;
+        content: "Hey! The spacing here is just for scrolling to work nicely while you're reading. Please don’t mind this, okay?" / "";
+
+        width: 80%;
+        text-align: center;
+        text-wrap: wrap balance;
+        padding-bottom: 1rem;
+
+        left: 50%;
+        top: 100%;
+        translate: -50% -100%;
+    }
 </style>
 
 <style is:global lang="scss">
