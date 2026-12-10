@@ -341,24 +341,16 @@ async function processNode(root: Node) {
 
         @for $i from 1 through 32 {
             .writing-branch
-                > .choices:has(input[type="radio"][value="#{$i}"]:checked) /* select the one that's checked */
-                ~ .branches /* go to branches */
-                    > *:nth-child(#{$i}):not(:empty) /* unhide the one with the same index as the choice value */ {
-                display: var(--display-override, block);
-
-                & > *:not(.branch-element) > *,
-                & > .branch-element:not(.writing-branch) > *:not(.slot) > * {
-                    animation: fade-in 0.15s ease-in;
-                }
-            }
-
+                    > .choices:has(input[type="radio"][value="#{$i}"]:checked) /* select the one that's checked */
+                    ~ .branches /* go to branches */
+                        > *:nth-child(#{$i}):not(:empty), /* unhide the one with the same index as the choice value */
             .writing-branch
-                > .choices:has(input[type="radio"][value="#{$i}"]:checked) /* select the one that's checked */
-                ~ .branches:not(:has(
-                    > *:nth-child(#{$i}) /* go to the corresponding branch */
-                        .tangent[data-required="true"] input:not(:checked) /* check that the branch doesn't have any unchecked tangents */
-                ))
-                ~ .slot /* unhide if either there's no tangents, or all tangents are checked */ {
+                    > .choices:has(input[type="radio"][value="#{$i}"]:checked) /* select the one that's checked */
+                    ~ .branches:not(:has(
+                        > *:nth-child(#{$i}) /* go to the corresponding branch */
+                            .tangent[data-required="true"] input:not(:checked) /* check that the branch doesn't have any unchecked tangents */
+                    ))
+                    ~ .slot /* unhide if either there's no tangents, or all tangents are checked */ {
                 display: var(--display-override, block);
 
                 & > *:not(.branch-element) > *,
@@ -484,22 +476,3 @@ async function processNode(root: Node) {
         }
     }
 </style>
-
-<!-- <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        document.querySelectorAll("#content .branch-element").forEach((element) => {
-            const slot = element.querySelector<HTMLDivElement>("& > .slot");
-            if (!slot) throw Error(".branch-element must have a direct .slot descendant");
-
-            element.querySelectorAll<HTMLInputElement>("input").forEach((input) => {
-                if (input.type == "radio" || input.type == "checkbox") {
-                    input.addEventListener("change", () => {
-                        if (input.checked) {
-                            element.scrollIntoView({ behavior: "instant", block: "start" });
-                        }
-                    });
-                }
-            });
-        });
-    });
-</script> -->
