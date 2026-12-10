@@ -135,16 +135,42 @@ import Picture from "@sqky-one/common/components/Picture.astro";
     }
 
     .pfp-image {
+        --t: var(--temp, 10);
+
+        /* based on https://tannerhelland.com/2012/09/18/convert-temperature-rgb-algorithm-code.html */
+        --tLE66: calc(1 - min(1, round(down, round(up, var(--t) - 1) / 66)));
+        --tGE66: calc(min(1, round(down, var(--t) / 66)));
+        --tGE19: calc(min(1, round(down, var(--t) / 19)));
+
+        /* Red = (T <= 66) ? 255 : (329.698727446 * ((T - 60) ^ -0.1332047592)) */
+        --rl: 255;
+        --rv: calc(clamp(0, 329.698727446 * pow(abs(var(--t) - 60), -0.1332047592), 255));
+        --r: calc(var(--rl) * var(--tLE66) + var(--rv) * (1 - var(--tLE66)));
+
+        /* Green = (T <= 66) ? (99.4708025861 * Ln(T) - 161.1195681661) : (288.1221695283 * ((T - 60) ^ -0.0755148492)) */
+        --gl: calc(clamp(0, 99.4708025861 * log(var(--t)) - 161.1195681661, 255));
+        --gv: calc(clamp(0, 288.1221695283 * pow(abs(var(--t) - 60), -0.0755148492), 255));
+        --g: calc(var(--gl) * var(--tLE66) + var(--gv) * (1 - var(--tLE66)));
+
+        /* Blue = (T >= 66) ? 255 : ((T <= 19) ? 0 : (138.5177312231 * log(T - 10) - 305.0447927307)) */
+        --bh: 255;
+        --bv: calc(clamp(0, 138.5177312231 * log(var(--t) - 10) - 305.0447927307, 255));
+        --b: calc(var(--bh) * var(--tGE66) + (var(--bv) * var(--tGE19)) * (1 - var(--tGE66)));
+
+        --color: var(--r), var(--g), var(--b);
+    }
+
+    .pfp-image {
         filter: /*
         */ brightness(calc(100% * var(--brighten, 1))) /*
-        */ drop-shadow(hsla(60, calc(100% * var(--glow-sat, 0)), 85%, var(--glow-alpha, 0)) -1px -1px) /*
-        */ drop-shadow(hsla(60, calc(100% * var(--glow-sat, 0)), 85%, var(--glow-alpha, 0)) 1px -1px) /*
-        */ drop-shadow(hsla(60, calc(100% * var(--glow-sat, 0)), 85%, var(--glow-alpha, 0)) -1px 1px) /*
-        */ drop-shadow(hsla(60, calc(100% * var(--glow-sat, 0)), 85%, var(--glow-alpha, 0)) 1px 1px) /*
+        */ drop-shadow(rgba(var(--color), calc(var(--glow-alpha, 0) * 0.4)) -1px -1px 2px) /*
+        */ drop-shadow(rgba(var(--color), calc(var(--glow-alpha, 0) * 0.4)) 1px -1px 2px) /*
+        */ drop-shadow(rgba(var(--color), calc(var(--glow-alpha, 0) * 0.4)) -1px 1px 2px) /*
+        */ drop-shadow(rgba(var(--color), calc(var(--glow-alpha, 0) * 0.4)) 1px 1px 2px) /*
 
-        */ drop-shadow(hsla(60, calc(100% * var(--glow-sat, 0)), 85%, calc(var(--glow-alpha, 0) * 0.85)) 0px 0px calc(1.5px * var(--glow-size, 1))) /*
-        */ drop-shadow(hsla(60, calc(100% * var(--glow-sat, 0)), 85%, calc(var(--glow-alpha, 0) * 0.6)) 0px 0px calc(2px * var(--glow-size, 1))) /*
-        */ drop-shadow(hsla(60, calc(100% * var(--glow-sat, 0)), 85%, calc(var(--glow-alpha, 0) * 0.6)) 0px 0px calc(3.5px * var(--glow-size, 1))) /*
+        */ drop-shadow(rgba(var(--color), calc(var(--glow-alpha, 0) * 0.85)) 0px 0px calc(1.5px * var(--glow-size, 1))) /*
+        */ drop-shadow(rgba(var(--color), calc(var(--glow-alpha, 0) * 0.6)) 0px 0px calc(2px * var(--glow-size, 1))) /*
+        */ drop-shadow(rgba(var(--color), calc(var(--glow-alpha, 0) * 0.6)) 0px 0px calc(3.5px * var(--glow-size, 1))) /*
         */ blur(calc(1px * var(--blur, 0)));
     }
 
@@ -171,10 +197,10 @@ import Picture from "@sqky-one/common/components/Picture.astro";
     const squeakSfxData = fetch(squeakSfxUrl).then((res) => res.arrayBuffer());
 
     const brightenVar = "--brighten";
-    const glowSaturationVar = "--glow-sat";
     const glowAlphaVar = "--glow-alpha";
     const glowSizeVar = "--glow-size";
     const blurVar = "--blur";
+    const tempVar = "--temp";
 
     let count = 0;
     let resting = true;
@@ -278,10 +304,10 @@ import Picture from "@sqky-one/common/components/Picture.astro";
                     }
                     for (const image of images) {
                         image.style.removeProperty(brightenVar);
-                        image.style.removeProperty(glowSaturationVar);
                         image.style.removeProperty(glowAlphaVar);
                         image.style.removeProperty(glowSizeVar);
                         image.style.removeProperty(blurVar);
+                        image.style.removeProperty(tempVar);
                     }
                 }
             }
@@ -289,11 +315,11 @@ import Picture from "@sqky-one/common/components/Picture.astro";
             if (!resting) {
                 const speed = getSpeed();
 
-                const brighten = Math.max(1, Math.min(Math.pow(speed, 0.2), 1.25));
-                const glowSaturation = Math.max(0, Math.min(Math.pow(speed, 0.75) - 1.0, 1.0));
+                const brighten = Math.max(1, Math.min(Math.pow(speed, 0.15), 1.25));
                 const glowAlpha = Math.max(0, Math.min(Math.pow(speed, 1.15) - 1.0, 0.6));
-                const glowSize = Math.max(1, Math.min(Math.pow(speed, 2.4) - 2.5, 8));
+                const glowSize = Math.max(1, Math.min(Math.pow(speed, 1.3) - 2, 8));
                 const blur = Math.max(0, Math.min(Math.pow(speed, 1.15) - 2.3, 1.4));
+                const temp = Math.max(10, Math.min(Math.pow(count / 50, 1.75) * 8.5, 250));
 
                 for (const image of imageContainers) {
                     try {
@@ -302,10 +328,10 @@ import Picture from "@sqky-one/common/components/Picture.astro";
                         /* empty */
                     }
                     image.style.setProperty(brightenVar, brighten.toString());
-                    image.style.setProperty(glowSaturationVar, glowSaturation.toString());
                     image.style.setProperty(glowAlphaVar, glowAlpha.toString());
                     image.style.setProperty(glowSizeVar, glowSize.toString());
                     image.style.setProperty(blurVar, blur.toString());
+                    image.style.setProperty(tempVar, temp.toString());
                 }
             }
 
