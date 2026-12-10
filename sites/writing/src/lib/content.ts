@@ -44,8 +44,11 @@ function flattenTreeDepthFirst(rootNode: Node) {
 export function normalizeHtml(content: string | undefined | null) {
     return (content ?? "")
         .trim()
-        .replaceAll("&lt;", "<") // unescape
+        .replaceAll("&amp;", "&") // unescape
+        .replaceAll("&lt;", "<")
         .replaceAll("&gt;", ">")
+        .replaceAll("&quot;", '"')
+        .replaceAll("&#39;", "'")
         .replaceAll("\r", ""); // remove \r
 }
 
