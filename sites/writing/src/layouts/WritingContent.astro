@@ -19,21 +19,21 @@ const { entry, renderResult } = Astro.props;
 const { Content, headings } = renderResult;
 ---
 
-<LargeSection type="article" class="writing" aria-labelledby="page-title">
+<LargeSection type="article" id="writing-entry" aria-labelledby="page-title">
     <style>
-        .writing {
+        #writing-entry {
             padding-block: 0.8em;
             padding-inline: 0.6rem;
         }
 
         @media (max-width: 900px) {
-            .writing {
+            #writing-entry {
                 padding-block: 0.25em;
             }
         }
 
         @media (max-width: 640px) {
-            .writing {
+            #writing-entry {
                 padding-block: 0em;
             }
         }
@@ -131,7 +131,7 @@ const { Content, headings } = renderResult;
             }
 
             body[data-collapse-margins="true"] {
-                .writing {
+                #writing-entry {
                     padding: 0;
                     border: none;
                 }
