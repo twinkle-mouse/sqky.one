@@ -52,7 +52,7 @@ const { Content, headings } = renderResult;
             </WritingBranches>
         </EmojiWrapper>
 
-        <style is:global>
+        <style is:global lang="scss">
             #content ::before,
             #content ::after {
                 content: unset;
@@ -124,6 +124,29 @@ const { Content, headings } = renderResult;
             #content > section > :last-child {
                 margin-bottom: 0;
                 padding-bottom: 0;
+            }
+
+            #chapter-end {
+                display: var(--display-override, flex);
+                justify-content: end;
+                align-items: center;
+                gap: 1em;
+
+                --display-override: none;
+            }
+
+            #maincontent:has(#chapter-select > option:checked[data-chapter]) #content > * {
+                --display-override: none;
+                display: var(--display-override, block);
+            }
+
+            @for $i from 1 through 128 {
+                #maincontent:has(#chapter-select > option:checked[data-chapter="#{$i}"]) {
+                    & #chapter-end:not([data-last-chapter="#{$i}"]),
+                    & #content > *:nth-child(#{$i}) {
+                        --display-override: unset;
+                    }
+                }
             }
 
             #content[data-collapse-manual-linebreaks="true"] {
