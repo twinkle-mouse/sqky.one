@@ -159,8 +159,12 @@ ${colorsCss}
 
         <script>
             const radioInputCache = new Map<string, HTMLInputElement[]>();
+            const selectOptionCache = new Map<string, HTMLOptionElement[]>();
+
             const inputs = document.querySelectorAll<HTMLInputElement>("input.input-auto-save-value");
-            const restoredInputs: HTMLInputElement[] = [];
+            const selects = document.querySelectorAll<HTMLSelectElement>("select.select-auto-save-value");
+
+            const restoredElements: (HTMLInputElement | HTMLSelectElement)[] = [];
 
             window.__inputAutoSaveCurrentlyRestoringInputs = false;
 
@@ -188,7 +192,7 @@ ${colorsCss}
                             throw Error(`Unhandled input type ${input.type}`);
                     }
 
-                    restoredInputs.push(input);
+                    restoredElements.push(input);
                 }
 
                 input.addEventListener("change", () => {
@@ -233,8 +237,39 @@ ${colorsCss}
                 });
             });
 
+            selects.forEach((select) => {
+                const key = `select-${select.name}`;
+                if (selectOptionCache.get(select.name) == undefined) {
+                    selectOptionCache.set(select.name, [...select.querySelectorAll<HTMLOptionElement>("& > option")]);
+                }
+
+                const storedValue = window.localStorage.getItem(key);
+                if (storedValue) {
+                    const selectedValues = new Set(JSON.parse(storedValue) as string[]);
+
+                    selectOptionCache.get(select.name)!.forEach((option) => {
+                        if (selectedValues.has(option.value)) {
+                            option.selected = true;
+                        }
+                    });
+
+                    restoredElements.push(select);
+                }
+
+                select.addEventListener("change", () => {
+                    if (window.__inputAutoSaveCurrentlyRestoringInputs) return;
+
+                    const selectedValues = [...(select.selectedOptions || [])].map((option) => option.value);
+                    if (selectedValues.length == 0 || (selectedValues.length == 1 && !selectedValues[0])) {
+                        window.localStorage.removeItem(key);
+                    } else {
+                        window.localStorage.setItem(key, JSON.stringify(selectedValues));
+                    }
+                });
+            });
+
             window.__inputAutoSaveCurrentlyRestoringInputs = true;
-            restoredInputs.forEach((input) => {
+            restoredElements.forEach((input) => {
                 input.dispatchEvent(new InputEvent("change"));
             });
 
@@ -693,40 +728,64 @@ ${colorsCss}
     }
 
     button,
-    input::file-selector-button {
+    input::file-selector-button,
+    select {
         display: inline-block;
+
+        user-select: none;
+        cursor: pointer;
 
         font-family: var(--sans);
         text-decoration: underline solid 1px;
         text-underline-offset: 15%;
 
+        background-color: var(--buttonBgColor);
         color: var(--buttonTextColor);
     }
 
     button,
     input::file-selector-button {
-        user-select: none;
-        cursor: pointer;
-
         margin: 0.5rem;
         padding: 0.5rem;
         border-radius: 0.4rem;
 
-        background-color: var(--buttonBgColor);
         border: 3px solid var(--buttonBorderColor);
+    }
+
+    select {
+        appearance: none;
+
+        display: inline-block;
+
+        margin-block: 0;
+        padding-left: 0.3rem;
+        padding-right: 1.5rem;
+        padding-block: 0.25rem;
+
+        border-radius: 0.25rem;
+
+        border: 1px solid var(--buttonBorderColor);
+
+        background-image: url("/assets/select-icon.png");
+        background-repeat: no-repeat;
+        background-size: 1em 1em;
+        background-position: calc(100% - 0.3em);
     }
 
     button:hover,
     button:focus-visible,
     input:hover::file-selector-button,
-    input:focus-visible::file-selector-button {
+    input:focus-visible::file-selector-button,
+    select:hover,
+    select:focus-visible {
         color: var(--buttonHoverTextColor);
         background-color: var(--buttonHoverBgColor);
         border-color: var(--buttonHoverBorderColor);
     }
 
     button:active,
-    input:active::file-selector-button {
+    input:active::file-selector-button,
+    select:active {
         color: var(--buttonActiveTextColor);
         background-color: var(--buttonActiveBgColor);
         border-color: var(--buttonActiveBorderColor);
@@ -736,6 +795,10 @@ ${colorsCss}
     textarea:focus-visible,
     button:focus-visible {
         outline: 3px solid var(--focusColor);
+    }
+
+    select:focus-visible {
+        outline: 2px solid var(--focusColor);
     }
 
     textarea:focus {
