@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"select"> & {
+    labelProps?: HTMLAttributes<"label">;
+    id: string;
+    shouldSaveValue?: boolean;
+};
+
+const { id, shouldSaveValue = false, class: clazz, labelProps, ...props } = Astro.props;
+
+const label = await Astro.slots.render("label");
+if (!label) {
+    throw Error("Select must 'label' slot!");
+}
+
+const slot = await Astro.slots.render("default");
+
+if (!slot) {
+    throw Error("Select must have option children!");
+}
+
+if (shouldSaveValue && !props.name) {
+    throw Error("Select must have `name` if `shouldSaveValue` is set");
+}
+---
+
+<label for={id} {...labelProps}>
+    <span set:html={label.trim()} />
+    <select id={id} {...props} class:list={[shouldSaveValue && "select-auto-save-value", clazz]} set:html={slot.trim()} />
+</label>
+
+<style>
+    label {
+        display: inline-block;
+    }
+
+    label > span {
+        display: inline-block;
+
+        vertical-align: middle;
+        font-family: var(--sans);
+        text-decoration: underline solid 1px;
+        text-underline-offset: 15%;
+
+        margin-right: 0.35rem;
+
+        color: var(--buttonTextColor);
+    }
+</style>
+
+{
+    // select-auto-save-value implementation is in CommonPage
+}
