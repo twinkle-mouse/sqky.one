@@ -1,4 +1,5 @@
 ---
+import Details from "@sqky-one/common/components/Details.astro";
 import FileIcon from "@sqky-one/common/components/FileIcon.astro";
 import Picture from "@sqky-one/common/components/Picture.astro";
 import Select from "@sqky-one/common/components/Select.astro";
@@ -135,38 +136,53 @@ const chapterDigits = Math.ceil(chapters.length / 10);
                     <i>Table of Contents</i>
                 </h2>
 
-                <p>
-                    <Select name="chapter-select" shouldSaveValue id="chapter-select">
-                        <Fragment slot="label">View Chapter by Chapter:</Fragment>
-                        <option value="">Don’t view by chapter</option>
-                        {chapters.map((chapter, idx) => (
-                            <option value={chapter.slug} data-chapter={idx + 1}>
-                                {idx + 1}. {chapter.text}
-                            </option>
-                        ))}
-                    </Select>
-                </p>
+                <p>Below is a list of chapters, and their subchapters.</p>
 
-                <ol data-digits={chapterDigits.toString()}>
-                    {chapters.map((chapter) => (
-                        <li>
-                            <a href={`#${chapter.slug}`}>{chapter.text}</a>
-                            {chapter.subchapters.length > 0 && (
-                                <ul>
-                                    {chapter.subchapters.map((chapter) => (
-                                        <li>
-                                            <a href={`#${chapter.slug}`}>{chapter.text}</a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </li>
-                    ))}
-                </ol>
+                {chapters.length > 2 && (
+                    <p>
+                        And with the selection dropdown below the list, you can also view the writing <em>chapter by chapter</em>.
+                    </p>
+                )}
+
+                <Details summary="Chapter List">
+                    <div>
+                        <ol class="chapter-list" data-digits={chapterDigits.toString()}>
+                            {chapters.map((chapter) => (
+                                <li>
+                                    <a href={`#${chapter.slug}`}>{chapter.text}</a>
+                                    {chapter.subchapters.length > 0 && (
+                                        <ul>
+                                            {chapter.subchapters.map((chapter) => (
+                                                <li>
+                                                    <a href={`#${chapter.slug}`}>{chapter.text}</a>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </Details>
+
+                {chapters.length > 2 && (
+                    <p>
+                        <Select name="chapter-select" shouldSaveValue id="chapter-select">
+                            <Fragment slot="label">View Chapter by Chapter:</Fragment>
+                            <option value="">Don’t view by chapter</option>
+                            {chapters.map((chapter, idx) => (
+                                <option value={chapter.slug} data-chapter={idx + 1}>
+                                    {idx + 1}. {chapter.text}
+                                </option>
+                            ))}
+                        </Select>
+                    </p>
+                )}
 
                 <style is:global>
-                    #table-of-contents > ol {
+                    #table-of-contents .chapter-list {
                         font-family: var(--mono);
+                        font-weight: 500;
 
                         &[data-digits="1"] {
                             margin-left: 0;
@@ -258,7 +274,7 @@ const chapterDigits = Math.ceil(chapters.length / 10);
 
     <WritingContent entry={entry} renderResult={renderResult} />
 
-    {chapters.length > 0 && (
+    {chapters.length > 2 && (
         <div id="chapter-end" data-last-chapter={chapters.length}>
             <p class="js-necessary">
                 You have reached the end of the chapter! You can go <a href="#table-of-contents">back to top</a>, or go to the
