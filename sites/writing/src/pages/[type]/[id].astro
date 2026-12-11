@@ -46,7 +46,7 @@ for (const heading of headings) {
     }
 }
 
-const chapterDigits = Math.ceil(chapters.length / 10);
+const chapterDigits = Math.ceil(Math.log10(chapters.length));
 ---
 
 <WritingPage
