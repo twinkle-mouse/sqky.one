@@ -144,15 +144,15 @@ const fullUrl = `/${urlPaths.map(decodeURI).join("/")}/`.replaceAll("//", "/");
                                 <small>{sortBy == SortMethod.ModifiedDate && <span aria-hidden="true">{sortSymbol}</span>}</small>
                             </th>
                         </tr>
-                        <tbody>
-                            {dirEntries.map((entry) => (
-                                <FileTableEntry entry={entry} />
-                            ))}
-                            {fileEntries.map((entry) => (
-                                <FileTableEntry entry={entry} />
-                            ))}
-                        </tbody>
                     </thead>
+                    <tbody>
+                        {dirEntries.map((entry) => (
+                            <FileTableEntry entry={entry} />
+                        ))}
+                        {fileEntries.map((entry) => (
+                            <FileTableEntry entry={entry} />
+                        ))}
+                    </tbody>
 
                     <style>
                         table :global(th),
