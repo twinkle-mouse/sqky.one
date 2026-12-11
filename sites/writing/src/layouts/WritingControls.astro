@@ -2,8 +2,8 @@
 import Details from "@sqky-one/common/components/Details.astro";
 import InputCheckbox from "@sqky-one/common/components/InputCheckbox.astro";
 import InputNumeric from "@sqky-one/common/components/InputNumeric.astro";
-import InputRadio from "@sqky-one/common/components/InputRadio.astro";
 import InputText from "@sqky-one/common/components/InputText.astro";
+import Select from "@sqky-one/common/components/Select.astro";
 import Section from "@sqky-one/common/layouts/Section.astro";
 import ExampleWriting from "@sqky-one/writing/components/ExampleWriting.mdx";
 import type { HTMLAttributes } from "astro/types";
@@ -33,30 +33,28 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
                     <legend>Font family:</legend>
 
                     <div class="presets">
-                        <span>Presets: </span>
-                        <InputRadio name="controls-font-family-preset" shouldSaveValue id="controls-font-family-preset-unset" value="" checked>
-                            Site Default
-                        </InputRadio>
-                        <InputRadio
-                            name="controls-font-family-preset"
-                            shouldSaveValue
-                            id="controls-font-family-preset-ibm-plex-sans"
-                            value="var(--font-ibm-plex-sans)"
-                        >
-                            IBM Plex Sans
-                        </InputRadio>
-                        <InputRadio name="controls-font-family-preset" shouldSaveValue id="controls-font-family-preset-inter" value="var(--font-inter)">
-                            Inter
-                        </InputRadio>
-                        <InputRadio name="controls-font-family-preset" shouldSaveValue id="controls-font-family-preset-noto-sans" value="var(--font-noto-sans)">
-                            Noto Sans
-                        </InputRadio>
-                        <InputRadio name="controls-font-family-preset" shouldSaveValue id="controls-font-family-preset-roboto" value="var(--font-roboto)">
-                            Roboto
-                        </InputRadio>
-                        <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-atkinson-hyperlegible" value="var(--font-atkinson)">
-                            Atkinson Hyperlegible
-                        </InputRadio>
+                        <Select name="controls-font-family-preset" shouldSaveValue id="controls-font-family-preset">
+                            <Fragment slot="label">Presets:</Fragment>
+                            <option value="" hidden></option>
+                            <option value="unset" data-select-value="" selected>
+                                Site Default
+                            </option>
+                            <option value="ibm-plex-sans" data-select-value="var(--font-ibm-plex-sans)">
+                                IBM Plex Sans
+                            </option>
+                            <option value="inter" data-select-value="var(--font-inter)">
+                                Inter
+                            </option>
+                            <option value="noto-sans" data-select-value="var(--font-noto-sans)">
+                                Noto Sans
+                            </option>
+                            <option value="roboto" data-select-value="var(--font-roboto)">
+                                Roboto
+                            </option>
+                            <option value="atkinson-hyperlegible" data-select-value="var(--font-atkinson)">
+                                Atkinson Hyperlegible
+                            </option>
+                        </Select>
                     </div>
 
                     <InputText name="controls-font-family-custom" shouldSaveValue id="controls-font-family-custom">
@@ -68,25 +66,28 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
                     <legend>Font size:</legend>
 
                     <div class="presets">
-                        <span>Presets: </span>
-                        <InputRadio name="controls-font-size-preset" shouldSaveValue id="controls-font-size-preset-unset" value="" checked>
-                            Site Default
-                        </InputRadio>
-                        <InputRadio name="controls-font-size-preset" shouldSaveValue id="controls-font-size-preset-x-small" value="x-small">
-                            Extra Small
-                        </InputRadio>
-                        <InputRadio name="controls-font-size-preset" shouldSaveValue id="controls-font-size-preset-small" value="small">
-                            Small
-                        </InputRadio>
-                        <InputRadio name="controls-font-size-preset" shouldSaveValue id="controls-font-size-preset-medium" value="medium">
-                            Normal
-                        </InputRadio>
-                        <InputRadio name="controls-font-size-preset" shouldSaveValue id="controls-font-size-preset-large" value="large">
-                            Large
-                        </InputRadio>
-                        <InputRadio name="controls-font-size-preset" shouldSaveValue id="controls-font-size-preset-x-large" value="x-large">
-                            Extra Large
-                        </InputRadio>
+                        <Select name="controls-font-size-preset" shouldSaveValue id="controls-font-size-preset">
+                            <Fragment slot="label">Presets:</Fragment>
+                            <option value="" hidden></option>
+                            <option value="unset" data-select-value="" selected>
+                                Site Default
+                            </option>
+                            <option value="x-small" data-select-value="x-small">
+                                Extra Small
+                            </option>
+                            <option value="small" data-select-value="small">
+                                Small
+                            </option>
+                            <option value="medium" data-select-value="medium">
+                                Normal
+                            </option>
+                            <option value="large" data-select-value="large">
+                                Large
+                            </option>
+                            <option value="x-large" data-select-value="x-large">
+                                Extra Large
+                            </option>
+                        </Select>
                     </div>
 
                     <InputNumeric name="controls-font-size-custom" shouldSaveValue id="controls-font-size-custom" min="12" max="28">
@@ -98,25 +99,28 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
                     <legend>Line height:</legend>
 
                     <div class="presets">
-                        <span>Presets: </span>
-                        <InputRadio name="controls-line-height-preset" shouldSaveValue id="controls-line-height-preset-unset" value="" checked>
-                            Site Default
-                        </InputRadio>
-                        <InputRadio name="controls-line-height-preset" shouldSaveValue id="controls-line-height-preset-x-small" value="1.0">
-                            Extra Small
-                        </InputRadio>
-                        <InputRadio name="controls-line-height-preset" shouldSaveValue id="controls-line-height-preset-small" value="1.1">
-                            Small
-                        </InputRadio>
-                        <InputRadio name="controls-line-height-preset" shouldSaveValue id="controls-line-height-preset-medium" value="1.2">
-                            Normal
-                        </InputRadio>
-                        <InputRadio name="controls-line-height-preset" shouldSaveValue id="controls-line-height-preset-large" value="1.4">
-                            Large
-                        </InputRadio>
-                        <InputRadio name="controls-line-height-preset" shouldSaveValue id="controls-line-height-preset-x-large" value="1.6">
-                            Extra Large
-                        </InputRadio>
+                        <Select name="controls-line-height-preset" shouldSaveValue id="controls-line-height-preset">
+                            <Fragment slot="label">Presets:</Fragment>
+                            <option value="" hidden></option>
+                            <option value="unset" data-select-value="" selected>
+                                Site Default
+                            </option>
+                            <option value="x-small" data-select-value="1.0">
+                                Extra Small
+                            </option>
+                            <option value="small" data-select-value="1.1">
+                                Small
+                            </option>
+                            <option value="medium" data-select-value="1.2">
+                                Normal
+                            </option>
+                            <option value="large" data-select-value="1.4">
+                                Large
+                            </option>
+                            <option value="x-large" data-select-value="1.6">
+                                Extra Large
+                            </option>
+                        </Select>
                     </div>
 
                     <InputNumeric name="controls-line-height-custom" shouldSaveValue id="controls-line-height-custom" min="1.0" max="2.0" step="0.1">
@@ -247,32 +251,43 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
 </style>
 
 <script>
-    const presetChanged = (preset: HTMLInputElement, custom: HTMLInputElement, modify: (value: string) => void) => {
-        if (preset.checked) {
-            if (custom.value) {
-                custom.value = "";
-                custom.dispatchEvent(new InputEvent("change"));
+    const presetChanged = (preset: HTMLSelectElement, custom: HTMLInputElement, modify: (value: string) => void) => {
+        if (preset.selectedOptions) {
+            const selected = preset.selectedOptions[0];
+
+            if (selected.value) {
+                if (custom.value) {
+                    custom.value = "";
+                    custom.dispatchEvent(new InputEvent("change"));
+                }
+                window.requestAnimationFrame(() => {
+                    modify(selected.dataset.selectValue ?? "");
+                });
             }
-            window.requestAnimationFrame(() => {
-                modify(preset.value);
-            });
         }
     };
 
-    const customChanged = (custom: HTMLInputElement, presets: HTMLInputElement[], defaultPreset: HTMLInputElement, modify: (value: string) => void) => {
+    const customChanged = (
+        custom: HTMLInputElement,
+        preset: HTMLSelectElement,
+        blankOption: HTMLOptionElement,
+        defaultOption: HTMLOptionElement,
+        modify: (value: string) => void,
+    ) => {
         if (custom.value) {
-            for (const preset of presets) {
-                if (preset.checked) {
-                    preset.checked = false;
-                    preset.dispatchEvent(new InputEvent("change"));
-                }
+            if (preset.selectedOptions) {
+                preset.selectedOptions[0].selected = false;
+                blankOption.selected = true;
+                preset.dispatchEvent(new InputEvent("change"));
             }
+
             window.requestAnimationFrame(() => {
                 modify(custom.value);
             });
-        } else if (presets.every((e) => !e.checked)) {
-            defaultPreset.checked = true;
-            defaultPreset.dispatchEvent(new InputEvent("change"));
+        } else if (preset.selectedOptions && !preset.selectedOptions[0].value) {
+            preset.selectedOptions[0].selected = false;
+            defaultOption.selected = true;
+            preset.dispatchEvent(new InputEvent("change"));
         }
     };
 
@@ -287,48 +302,55 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
     /* font family */
     {
         const content = document.getElementById("content")!;
-        const presets = [...document.querySelectorAll<HTMLInputElement>(`input[name="controls-font-family-preset"]`)];
-        const defaultPreset = document.getElementById(`controls-font-family-preset-unset`)! as HTMLInputElement;
+        const preset = document.querySelector<HTMLSelectElement>(`select[name="controls-font-family-preset"]`)!;
+        const blankOption = preset.querySelector<HTMLOptionElement>(`& > option[value=""]`)!;
+        const defaultOption = preset.querySelector<HTMLOptionElement>(`& > option[value="unset"]`)!;
         const custom = document.querySelector<HTMLInputElement>(`input[name="controls-font-family-custom"]`)!;
 
         const modify = (value: string) => {
             content.style.fontFamily = value;
         };
 
-        for (const preset of presets) {
+        {
             preset.addEventListener("change", () => presetChanged(preset, custom, modify));
         }
 
         {
             custom.addEventListener("change", () => {
-                customChanged(custom, presets, defaultPreset, modify);
+                customChanged(custom, preset, blankOption, defaultOption, modify);
             });
         }
 
-        migrateOldKey("font-family-preset", (value) => {
-            for (const preset of presets) {
-                if (preset.value == value) {
-                    preset.checked = true;
+        const migrateRadioInput = (value: string) => {
+            for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
+                if (`controls-font-family-preset-${option.value}` == value) {
+                    option.selected = true;
                     window.requestAnimationFrame(() => preset.dispatchEvent(new InputEvent("change")));
                 } else {
-                    preset.checked = false;
+                    option.selected = false;
                 }
             }
-        });
-        migrateOldKey("font-family-custom", (value) => {
-            custom.value = value;
-            window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            migrateOldKey("font-family-preset", migrateRadioInput);
+            migrateOldKey("input-controls-font-family-preset", migrateRadioInput);
+            migrateOldKey("font-family-custom", (value) => {
+                custom.value = value;
+                window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
+            });
         });
     }
 
     /* font size */
     {
         const content = document.getElementById("content")!;
-        const presets = [...document.querySelectorAll<HTMLInputElement>(`input[name="controls-font-size-preset"]`)];
-        const defaultPreset = document.getElementById(`controls-font-size-preset-unset`)! as HTMLInputElement;
+        const preset = document.querySelector<HTMLSelectElement>(`select[name="controls-font-size-preset"]`)!;
+        const blankOption = preset.querySelector<HTMLOptionElement>(`& > option[value=""]`)!;
+        const defaultOption = preset.querySelector<HTMLOptionElement>(`& > option[value="unset"]`)!;
         const custom = document.querySelector<HTMLInputElement>(`input[name="controls-font-size-custom"]`)!;
 
-        for (const preset of presets) {
+        {
             const modify = (value: string) => {
                 content.style.fontSize = value;
 
@@ -345,34 +367,40 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
                 content.style.fontSize = `${value}px`;
             };
             custom.addEventListener("change", () => {
-                customChanged(custom, presets, defaultPreset, modify);
+                customChanged(custom, preset, blankOption, defaultOption, modify);
             });
         }
 
-        migrateOldKey("font-size-preset", (value) => {
-            for (const preset of presets) {
-                if (preset.value == value) {
-                    preset.checked = true;
+        const migrateRadioInput = (value: string) => {
+            for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
+                if (`controls-font-size-preset-${option.value}` == value) {
+                    option.selected = true;
                     window.requestAnimationFrame(() => preset.dispatchEvent(new InputEvent("change")));
                 } else {
-                    preset.checked = false;
+                    option.selected = false;
                 }
             }
-        });
-        migrateOldKey("font-size-pixels", (value) => {
-            custom.value = value;
-            window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            migrateOldKey("font-size-preset", migrateRadioInput);
+            migrateOldKey("input-controls-font-size-preset", migrateRadioInput);
+            migrateOldKey("font-size-pixels", (value) => {
+                custom.value = value;
+                window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
+            });
         });
     }
 
     /* line height */
     {
         const content = document.getElementById("content")!;
-        const presets = [...document.querySelectorAll<HTMLInputElement>(`input[name="controls-line-height-preset"]`)];
-        const defaultPreset = document.getElementById(`controls-line-height-preset-unset`)! as HTMLInputElement;
+        const preset = document.querySelector<HTMLSelectElement>(`select[name="controls-line-height-preset"]`)!;
+        const blankOption = preset.querySelector<HTMLOptionElement>(`& > option[value=""]`)!;
+        const defaultOption = preset.querySelector<HTMLOptionElement>(`& > option[value="unset"]`)!;
         const custom = document.querySelector<HTMLInputElement>(`input[name="controls-line-height-custom"]`)!;
 
-        for (const preset of presets) {
+        {
             const modify = (value: string) => {
                 content.style.lineHeight = value;
 
@@ -392,23 +420,28 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
                 content.style.lineHeight = value;
             };
             custom.addEventListener("change", () => {
-                customChanged(custom, presets, defaultPreset, modify);
+                customChanged(custom, preset, blankOption, defaultOption, modify);
             });
         }
 
-        migrateOldKey("line-height-preset", (value) => {
-            for (const preset of presets) {
-                if (preset.value == value) {
-                    preset.checked = true;
+        const migrateRadioInput = (value: string) => {
+            for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
+                if (`controls-line-height-preset-${option.value}` == value) {
+                    option.selected = true;
                     window.requestAnimationFrame(() => preset.dispatchEvent(new InputEvent("change")));
                 } else {
-                    preset.checked = false;
+                    option.selected = false;
                 }
             }
-        });
-        migrateOldKey("line-height-em", (value) => {
-            custom.value = value;
-            window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            migrateOldKey("line-height-preset", migrateRadioInput);
+            migrateOldKey("input-controls-line-height-preset", migrateRadioInput);
+            migrateOldKey("line-height-em", (value) => {
+                custom.value = value;
+                window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
+            });
         });
     }
 
@@ -421,9 +454,12 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
             e.addEventListener("change", () => {
                 content.dataset.collapseManualLinebreaks = e.checked.toString();
             });
-            migrateOldKey("collapse-manual-linebreaks", (value) => {
-                e.checked = value == "true";
-                window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+
+            document.addEventListener("DOMContentLoaded", () => {
+                migrateOldKey("collapse-manual-linebreaks", (value) => {
+                    e.checked = value == "true";
+                    window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+                });
             });
         }
         {
@@ -431,9 +467,12 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
             e.addEventListener("change", () => {
                 document.body.dataset.forceMobile = e.checked.toString();
             });
-            migrateOldKey("force-mobile", (value) => {
-                e.checked = value == "true";
-                window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+
+            document.addEventListener("DOMContentLoaded", () => {
+                migrateOldKey("force-mobile", (value) => {
+                    e.checked = value == "true";
+                    window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+                });
             });
         }
         {
@@ -441,9 +480,12 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
             e.addEventListener("change", () => {
                 document.body.dataset.removePagePadding = e.checked.toString();
             });
-            migrateOldKey("remove-page-padding", (value) => {
-                e.checked = value == "true";
-                window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+
+            document.addEventListener("DOMContentLoaded", () => {
+                migrateOldKey("remove-page-padding", (value) => {
+                    e.checked = value == "true";
+                    window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+                });
             });
         }
         {
@@ -451,9 +493,12 @@ const { showExample = false, class: clazz, ...props } = Astro.props;
             e.addEventListener("change", () => {
                 document.body.dataset.collapseMargins = e.checked.toString();
             });
-            migrateOldKey("collapse-margins", (value) => {
-                e.checked = value == "true";
-                window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+
+            document.addEventListener("DOMContentLoaded", () => {
+                migrateOldKey("collapse-margins", (value) => {
+                    e.checked = value == "true";
+                    window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+                });
             });
         }
     }
