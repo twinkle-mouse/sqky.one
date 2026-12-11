@@ -131,15 +131,15 @@ const fullUrl = `/${urlPaths.map(decodeURI).join("/")}/`.replaceAll("//", "/");
                 <table>
                     <thead>
                         <tr>
-                            <th>
+                            <th scope="col">
                                 <a href={linkUrl(SortMethod.Name)}>Name</a>
                                 <small>{sortBy == SortMethod.Name && <span aria-hidden="true">{sortSymbol}</span>}</small>
                             </th>
-                            <th>
+                            <th scope="col">
                                 <a href={linkUrl(SortMethod.Size)}>Size</a>
                                 <small>{sortBy == SortMethod.Size && <span aria-hidden="true">{sortSymbol}</span>}</small>
                             </th>
-                            <th>
+                            <th scope="col">
                                 <a href={linkUrl(SortMethod.ModifiedDate)}>Modified Date</a>
                                 <small>{sortBy == SortMethod.ModifiedDate && <span aria-hidden="true">{sortSymbol}</span>}</small>
                             </th>
