@@ -18,7 +18,6 @@ export async function GET(context: AstroGlobal) {
         description: siteDesc,
         xmlns: {
             atom: "http://www.w3.org/2005/Atom",
-            dc: "http://purl.org/dc/elements/1.1/",
             dcterms: "http://purl.org/dc/terms/",
         },
         customData: [
@@ -79,7 +78,7 @@ export async function GET(context: AstroGlobal) {
                         .removeWhitespace()
                         .toString(),
                     customData: [
-                        ...entry.data.authors.map((author) => `<dc:creator>${author}</dc:creator>`),
+                        ...entry.data.authors.map((author) => `<dcterms:creator>${author}</dcterms:creator>`),
                         `<dcterms:modified>${(entry.data.mdate || entry.data.date).toISOString()}</dcterms:modified>`,
                     ].join(""),
                 } satisfies RSSFeedItem;
