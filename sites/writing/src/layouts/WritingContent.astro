@@ -143,7 +143,7 @@ const { Content, headings } = renderResult;
             @for $i from 1 through 128 {
                 #maincontent:has(#chapter-select > option:checked[data-chapter="#{$i}"]) {
                     & #chapter-end:not([data-last-chapter="#{$i}"]),
-                    & #content > *:nth-child(#{$i}) {
+                    & #content > section:nth-of-type(#{$i}) {
                         --display-override: unset;
                     }
                 }
