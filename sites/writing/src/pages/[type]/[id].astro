@@ -167,7 +167,7 @@ const chapterDigits = Math.ceil(Math.log10(chapters.length));
 
                 {chapters.length > 2 && (
                     <p>
-                        <Select name="chapter-select" shouldSaveValue id="chapter-select">
+                        <Select name={`${entry.id}_chapter-select`} shouldSaveValue id="chapter-select">
                             <Fragment slot="label">View Chapter by Chapter:</Fragment>
                             <option value="">Don’t view by chapter</option>
                             {chapters.map((chapter, idx) => (
