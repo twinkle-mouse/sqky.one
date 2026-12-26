@@ -9,12 +9,12 @@ import InputText from "@sqky-one/common/components/InputText.astro";
 import PublicTextFile from "@sqky-one/common/components/PublicTextFile.astro";
 import LargeSection from "@sqky-one/common/layouts/LargeSection.astro";
 import Section from "@sqky-one/common/layouts/Section.astro";
-import MainPage from "@sqky-one/main/layouts/MainPage.astro";
+import TestingPage from "@sqky-one/testing/layouts/TestingPage.astro";
 import WritingSection from "@sqky-one/writing/layouts/WritingSection.astro";
 ---
 
-<MainPage pageName="TESTING TESTS" desc="Page to test my website's styles: very inaccessible! Open at your own discretion.">
-    <Fragment slot="page-title">TESTING TESTS</Fragment>
+<TestingPage pageName="WIDGET TESTS">
+    <Fragment slot="page-title">WIDGET TESTS</Fragment>
 
     <Fragment slot="nav:page-links">
         <li>
@@ -115,4 +115,4 @@ import WritingSection from "@sqky-one/writing/layouts/WritingSection.astro";
             </Section>
         </LargeSection>
     </EmojiWrapper>
-</MainPage>
+</TestingPage>

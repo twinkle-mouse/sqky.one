@@ -1,0 +1,26 @@
+---
+import LargeSection from "@sqky-one/common/layouts/LargeSection.astro";
+import Section from "@sqky-one/common/layouts/Section.astro";
+import TestingPage from "@sqky-one/testing/layouts/TestingPage.astro";
+---
+
+<TestingPage pageName="TESTING PAGES">
+    <Fragment slot="page-title">TESTING PAGES</Fragment>
+
+    <LargeSection>
+        <Section>
+            <h2>Index of pages</h2>
+            <ul>
+                <li>
+                    <a href="/widgets">Widgets Test</a>
+                </li>
+                <li>
+                    <a href="/empty">Empty Page</a>
+                </li>
+                <li>
+                    <a href="/bg">Background Test</a>
+                </li>
+            </ul>
+        </Section>
+    </LargeSection>
+</TestingPage>

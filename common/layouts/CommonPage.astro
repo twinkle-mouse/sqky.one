@@ -23,9 +23,12 @@ export type Props = HTMLAttributes<"main"> & {
         type?: string;
     };
     twitterCardType?: TwitterCardType;
+    tests?: {
+        background?: boolean;
+    };
 };
 
-const { siteName, pageName, desc: description, thumbnail: srcThumbnail, twitterCardType, ...props } = Astro.props;
+const { siteName, pageName, desc: description, thumbnail: srcThumbnail, twitterCardType, tests, ...props } = Astro.props;
 
 const title = `${pageName} — ${siteName}`;
 
@@ -136,7 +139,20 @@ ${colorsCss}
 
     <body>
         <div>
-            <StarryBackground />
+            <StarryBackground>
+                {tests?.background && <style>
+                    svg {
+                        width: auto;
+                        height: 75%;
+                        aspect-ratio: 1;
+                        left: 50%;
+                        top: 50%;
+                        translate: -50% -50%;
+                        background-color: #0001;
+                        overflow: visible;
+                    }
+                </style>}
+            </StarryBackground>
         </div>
 
         <div id="site">

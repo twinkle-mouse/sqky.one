@@ -1,0 +1,13 @@
+---
+import TestingPage from "@sqky-one/testing/layouts/TestingPage.astro";
+---
+
+<TestingPage pageName="BACKGROUND TEST" tests={{ background: true }}>
+    <Fragment slot="page-title">BACKGROUND TEST</Fragment>
+</TestingPage>
+
+<style is:global>
+    #site {
+        display: none !important;
+    }
+</style>
