@@ -35,6 +35,9 @@ importers:
       '@sqky-one/main':
         specifier: workspace:*
         version: link:sites/main/src
+      '@sqky-one/testing':
+        specifier: workspace:*
+        version: link:sites/testing/src
       '@sqky-one/writing':
         specifier: workspace:*
         version: link:sites/writing/src
@@ -179,6 +182,8 @@ importers:
   sites/files/src: {}
 
   sites/main/src: {}
+
+  sites/testing/src: {}
 
   sites/writing/src: {}
 
