@@ -91,7 +91,7 @@ async function processNode(root: Node) {
                     }
                     const name = `branch-${node.getAttribute("name")}`;
                     node.removeAttribute("name");
-                    const clazz = node.getAttribute("class") ?? "";
+                    const cls = node.getAttribute("class") ?? "";
                     node.removeAttribute("class");
 
                     counts = { ...defaultCounts };
@@ -146,7 +146,7 @@ async function processNode(root: Node) {
                         ...(await renderBranchElement({
                             type,
                             name,
-                            class: clazz,
+                            class: cls,
                             data: {
                                 choices,
                             },
@@ -157,7 +157,7 @@ async function processNode(root: Node) {
                     const name = `${currentParentName}-continue`;
                     const text = node.getAttribute("text");
                     node.removeAttribute("text");
-                    const clazz = node.getAttribute("class") ?? "";
+                    const cls = node.getAttribute("class") ?? "";
                     node.removeAttribute("class");
 
                     counts = { ...defaultCounts };
@@ -168,7 +168,7 @@ async function processNode(root: Node) {
                         ...(await renderBranchElement({
                             type,
                             name,
-                            class: clazz,
+                            class: cls,
                             data: {
                                 text: (text === "true" ? undefined : await renderMdText(text)) || "Continue",
                                 content: node.children.join(""),

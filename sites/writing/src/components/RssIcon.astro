@@ -2,10 +2,10 @@
 import Icon, { type Props as P } from "@sqky-one/common/components/Icon.astro";
 
 export type Props = Omit<P, "name">;
-const { class: clazz, ...props } = Astro.props;
+const { class: cls, ...props } = Astro.props;
 ---
 
-<Icon {...props} class:list={[clazz, "rss-icon"]} name="logo/rss" />
+<Icon {...props} class:list={[cls, "rss-icon"]} name="logo/rss" />
 
 <style>
     .rss-icon {

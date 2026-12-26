@@ -5,7 +5,7 @@ export type Props = Omit<Parameters<typeof Icon>[0], "width" | "height" | "style
     size?: "icon" | "emoji" | number | string;
 };
 
-const { size = "icon", class: clazz, ...props } = Astro.props;
+const { size = "icon", class: cls, ...props } = Astro.props;
 
 let ariaHidden: "true" | undefined = undefined;
 if (!props.title) {

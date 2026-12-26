@@ -8,7 +8,7 @@ export type Props<Tag extends HTMLTag = "div"> = {
 const { type: Element = "div", class: cls, ...props } = Astro.props;
 ---
 
-<Element class:list={["large-section", cls]} {...props}>
+<Element class:list={[cls, "large-section"]} {...props}>
     <slot />
 </Element>
 

@@ -10,7 +10,7 @@ export type Props = HTMLAttributes<"input"> & {
     shouldSaveValue?: boolean;
 };
 
-const { id, iconName, shouldSaveValue = false, class: clazz, labelProps, ...props } = Astro.props;
+const { id, iconName, shouldSaveValue = false, class: cls, labelProps, ...props } = Astro.props;
 
 const slot = await Astro.slots.render("default");
 
@@ -32,7 +32,7 @@ if (shouldSaveValue && !props.name) {
         </>
     )}
     <span class="input-text" set:html={slot.trim()} />
-    <input id={id} {...props} class:list={[shouldSaveValue && "input-auto-save-value", clazz]} />
+    <input id={id} {...props} class:list={[cls, shouldSaveValue && "input-auto-save-value"]} />
 </label>
 
 <style>

@@ -12,10 +12,10 @@ export type Props = {
     showExample?: boolean;
 } & HTMLAttributes<"section">;
 
-const { showExample = false, class: clazz, ...props } = Astro.props;
+const { showExample = false, class: cls, ...props } = Astro.props;
 ---
 
-<Section class:list={["js-necessary", clazz]} {...props}>
+<Section class:list={[cls, "js-necessary"]} {...props}>
     <h2>
         <i>Controls</i>
     </h2>

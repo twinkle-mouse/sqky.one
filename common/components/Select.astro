@@ -7,7 +7,7 @@ export type Props = HTMLAttributes<"select"> & {
     shouldSaveValue?: boolean;
 };
 
-const { id, shouldSaveValue = false, class: clazz, labelProps, ...props } = Astro.props;
+const { id, shouldSaveValue = false, class: cls, labelProps, ...props } = Astro.props;
 
 const label = await Astro.slots.render("label");
 if (!label) {
@@ -27,7 +27,7 @@ if (shouldSaveValue && !props.name) {
 
 <label for={id} {...labelProps}>
     <span set:html={label.trim()} />
-    <select id={id} {...props} class:list={[shouldSaveValue && "select-auto-save-value", clazz]} set:html={slot.trim()} />
+    <select id={id} {...props} class:list={[cls, shouldSaveValue && "select-auto-save-value"]} set:html={slot.trim()} />
 </label>
 
 <style>

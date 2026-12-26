@@ -3,10 +3,10 @@ import Icon, { type Props as P } from "./Icon.astro";
 
 export type Props = Omit<P, "size">;
 
-const { class: clazz, name, ...props } = Astro.props;
+const { class: cls, name, ...props } = Astro.props;
 ---
 
-<Icon size="icon" class:list={["file-icon", clazz]} name={`material-file/${name}`} {...props} />
+<Icon size="icon" class:list={[cls, "file-icon"]} name={`material-file/${name}`} {...props} />
 
 <style>
     .file-icon {
