@@ -142,14 +142,21 @@ ${colorsCss}
             <StarryBackground>
                 {tests?.background && <style>
                     svg {
+                        --w: calc(var(--bg-size) * 1px);
+                        --h: calc(var(--bg-size) * 1px);
+
                         width: auto;
                         height: 75%;
                         aspect-ratio: 1;
+
                         left: 50%;
                         top: 50%;
                         translate: -50% -50%;
-                        background-color: #0001;
+
                         overflow: visible;
+                        contain: none;
+
+                        background-color: #0001;
                     }
                 </style>}
             </StarryBackground>

@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
+import { generateStars, type Star } from "@sqky-one/common/lib/background-stars";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
@@ -11,6 +12,13 @@ const NOTO_EMOJI = path.join(projectRoot, "noto-emoji");
 const WRITING_ENTRIES = path.join(projectRoot, "common", "writing-entries");
 
 const defaultWritingDescription = "(no description)";
+
+const stars = defineCollection({
+    loader: async () => {
+        return Object.fromEntries(generateStars().map((star) => [star.id, star]));
+    },
+    schema: () => z.custom<Star>(),
+});
 
 const emojis = defineCollection({
     loader: async () => {
@@ -84,4 +92,4 @@ const people = defineCollection({
     }),
 });
 
-export default { emojis, writings, notes, people };
+export default { stars, emojis, writings, notes, people };

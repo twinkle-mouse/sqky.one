@@ -1,50 +1,33 @@
 ---
-import { absolutize, parsePath, serialize } from "path-data-parser";
-import { uniformInt } from "pure-rand/distribution/uniformInt";
-import { xoroshiro128plus } from "pure-rand/generator/xoroshiro128plus";
-import Voronoi from "voronoi";
+import { bgSize, getStars, sampleSize } from "@sqky-one/common/lib/background-stars";
 
-const bgSize = 1024; // px
+const stars = await getStars();
 
-const rng = xoroshiro128plus(42069); // haha funny
-const tileSize = 32; // px
-const bgTiles = bgSize / tileSize;
+const transforms = [];
+{
+    const getTransform = (i: number) => `translate(calc(var(--dx${i}) * var(--w)), calc(var(--dy${i}) * var(--h)))`;
 
-const voronoi = new Voronoi();
-const bbox = { xl: 0, xr: bgSize, yt: 0, yb: bgSize }; // xl is x-left, xr is x-right, yt is y-top, and yb is y-bottom
-const points = [];
-for (let i = 0; i < bgTiles / 2; i++) {
-    for (let j = 0; j < bgTiles / 2; j++) {
-        const x = uniformInt(rng, 0, bgSize * 256) / 256; // for decimals
-        const y = uniformInt(rng, 0, bgSize * 256) / 256;
-        points.push({ x, y });
+    let transformStack = [];
+    for (let i = 0; i < sampleSize; i++) {
+        transformStack.push("translate(0px, 0px)");
+    }
+    for (let i = 0; i < sampleSize; i++) {
+        transformStack[i] = getTransform(i);
+
+        transforms.push(`
+    ${Math.round(((i + 1) / sampleSize) * 100 * 1000) / 1000}% {
+        transform:
+            ${transformStack.join("\n            ")}
+            var(--world-translate)
+            rotate(var(--a${i}));
+    }`);
     }
 }
+const keyframes = `
+@keyframes stars-path {${transforms.join("")}
+}`;
 
-const diagram = voronoi.compute(points, bbox);
-const stars = [];
-for (const cell of diagram.cells) {
-    for (const halfedge of cell.halfedges) {
-        const p = halfedge.getStartpoint();
-        if (p && p.x > bbox.xl && p.y > bbox.yt && p.x < bbox.xr && p.y < bbox.yb) {
-            let skip = false;
-
-            for (const star of stars) {
-                const disSq = Math.pow(p.x - star.x, 2) + Math.pow(p.y - star.y, 2);
-                if (disSq < Math.pow(tileSize * 0.5, 2)) {
-                    skip = true;
-                    continue;
-                }
-            }
-
-            if (!skip) stars.push({ x: p.x, y: p.y, angle: halfedge.angle });
-        }
-    }
-}
-stars.sort((a, b) => a.x - b.x);
-stars.sort((a, b) => a.y - b.y);
-
-const starSegments = absolutize(parsePath("m0-4.15-1.346 2.732-3.004.437 2.174 2.127-.513 3.004 2.687-1.418L2.689 4.15l-.515-3.004L4.35-.981l-3.006-.435z"));
+const renderLines = true;
 ---
 
 <template shadowrootmode="closed">
@@ -57,19 +40,59 @@ const starSegments = absolutize(parsePath("m0-4.15-1.346 2.732-3.004.437 2.174 2
             </linearGradient>
         </defs>
 
+        <style set:text={keyframes}></style>
+
         <style>
             svg {
                 position: fixed;
                 z-index: -100000;
 
-                width: calc(max(100vw, var(--bg-size) * 1px));
-                height: calc(max(100vh, var(--bg-size) * 1px));
+                --w: calc(max(100vw, var(--bg-size) * 1px));
+                --h: calc(max(100vh, var(--bg-size) * 1px));
+
+                width: var(--w);
+                height: var(--h);
 
                 left: calc(min(100vw - var(--bg-size) * 1px, 0px) * 0.5);
                 top: calc(min(100vh - var(--bg-size) * 1px, 0px) * 0.5);
+
+                overflow: clip;
+                contain: strict;
+            }
+
+            g {
+                display: contents;
+            }
+
+            g,
+            path {
+                --w: inherit;
+                --h: inherit;
+                --bg-size: inherit;
             }
 
             path {
+                --offset-x: calc((var(--w) - var(--bg-size) * 1px) * 0.5);
+                --offset-y: calc((var(--h) - var(--bg-size) * 1px) * 0.5);
+                --world-translate: translate(calc(var(--x) * var(--offset-x)), calc(var(--y) * var(--offset-y)));
+            }
+
+            .paths > path {
+                fill: none;
+                stroke: url(#grad);
+                stroke-width: 1;
+                stroke-opacity: 0.4;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-dasharray: 0.5 24 0.5 32 0.5 40;
+
+                transform-origin: center;
+                transform-box: view-box;
+
+                transform: scale(calc(var(--w) / (var(--bg-size) * 1px)), calc(var(--h) / (var(--bg-size) * 1px)));
+            }
+
+            .stars > path {
                 fill: url(#grad);
                 fill-opacity: 0.1;
                 stroke: url(#grad);
@@ -80,47 +103,65 @@ const starSegments = absolutize(parsePath("m0-4.15-1.346 2.732-3.004.437 2.174 2
                 stroke-opacity: 0.125;
                 paint-order: stroke fill markers;
 
-                --bg-size: inherit;
-                --offset-x: calc((max(100vw, var(--bg-size) * 1px) - var(--bg-size) * 1px) * 0.5);
-                --offset-y: calc((max(100vh, var(--bg-size) * 1px) - var(--bg-size) * 1px) * 0.5);
-                transform: translate(calc(var(--x) * var(--offset-x)), calc(var(--y) * var(--offset-y)));
+                transform-origin: center;
+                transform-box: fill-box;
+
+                transform: var(--world-translate) rotate(var(--a));
+                will-change: transform;
+                animation: stars-path linear infinite 32s;
+            }
+
+            @media (prefers-reduced-motion) {
+                .stars > path {
+                    animation: none;
+                    will-change: unset;
+                }
             }
         </style>
 
-        {stars.map(({ x: ox, y: oy, angle }) => {
-            const cos = Math.cos(angle);
-            const sin = Math.sin(angle);
+        <slot />
 
-            const round = (n: number) => Math.round(n * 10) / 10;
+        {renderLines && (
+            <g class="paths">
+                {stars.values().map(({ x: ox, y: oy, renderState }) => {
+                    if (!renderState) return;
 
-            const segments = starSegments.map((segment) => {
-                let data = segment.data;
-                if (segment.key == "M" || segment.key == "L") {
-                    const [x, y] = segment.data;
+                    return (
+                        <path
+                            d={renderState.bezierPath}
+                            style={{
+                                "--x": ((ox / bgSize) * 2 - 1).toFixed(4),
+                                "--y": ((oy / bgSize) * 2 - 1).toFixed(4),
+                            }}
+                        />
+                    );
+                })}
+            </g>
+        )}
 
-                    const rx = x * cos - y * sin;
-                    const ry = x * sin + y * cos;
+        <g class="stars">
+            {stars.values().map(({ x: ox, y: oy, angle, animTarget: target, renderState }) => {
+                if (!target || !renderState) return;
+                const { path, diffs } = renderState;
 
-                    data = [rx + ox, ry + oy].map(round);
-                } else if (segment.key == "Z") {
-                    // pass
-                } else {
-                    console.warn("Unhandled segment: " + segment);
-                }
-
-                return { ...segment, data };
-            });
-            const path = serialize(segments);
-
-            return (
-                <path
-                    d={path}
-                    style={{
-                        "--x": Math.round(((ox / bgSize) * 2 - 1) * 1000) / 1000,
-                        "--y": Math.round(((oy / bgSize) * 2 - 1) * 1000) / 1000,
-                    }}
-                />
-            );
-        })}
+                return (
+                    <path
+                        d={path}
+                        style={{
+                            "--x": ((ox / bgSize) * 2 - 1).toFixed(4),
+                            "--y": ((oy / bgSize) * 2 - 1).toFixed(4),
+                            "--a": angle.toFixed(4) + "rad",
+                            ...Object.fromEntries(
+                                diffs.flatMap((d, i) => [
+                                    [`--dx${i}`, (d.x / bgSize).toFixed(6)],
+                                    [`--dy${i}`, (d.y / bgSize).toFixed(6)],
+                                    [`--a${i}`, d.angle.toFixed(4) + "rad"],
+                                ]),
+                            ),
+                        }}
+                    />
+                );
+            })}
+        </g>
     </svg>
 </template>
