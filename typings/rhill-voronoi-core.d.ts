@@ -18,7 +18,7 @@ declare module "voronoi" {
 
     export class Edge {
         lSite: Site;
-        rSite: Site;
+        rSite?: Site;
         vb: Point;
         va: Point;
     }
