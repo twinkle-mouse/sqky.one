@@ -866,6 +866,12 @@ ${colorsCss}
 </style>
 
 <style is:global>
+    @property --angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+    }
+
     .sr-only {
         position: absolute;
         left: -10000px;
