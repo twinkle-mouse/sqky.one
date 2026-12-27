@@ -46,12 +46,12 @@
         "prettier-plugin-astro": "^1.1.2",
         "remark-directive": "^4.0.0",
         "remark-gfm": "^4.0.1",
-        "typescript-eslint": "^8.77.0"
+        "typescript-eslint": "^8.79.0"
     },
     "dependencies": {
         "@astrojs/markdown-satteri": "^0.5.1",
         "@astrojs/mdx": "^8.2.1",
-        "@astrojs/node": "^11.2.2",
+        "@astrojs/node": "^11.2.3",
         "@astrojs/rss": "^4.0.20",
         "@astrojs/sitemap": "^3.7.8",
         "@sqky-one/common": "workspace:*",
@@ -61,7 +61,7 @@
         "@sqky-one/testing": "workspace:*",
         "@sqky-one/writing": "workspace:*",
         "@wordpress/wordcount": "5.4.1",
-        "astro": "^7.5.3",
+        "astro": "^7.5.4",
         "astro-auto-import": "^0.6.0",
         "astro-compressor": "^2.0.2",
         "astro-icon": "^1.2.0",
@@ -70,12 +70,12 @@
         "bezier-js": "^6.1.4",
         "bluesky-profile-card-embed": "^1.0.1",
         "colorjs.io": "^0.7.1",
-        "cssnano": "^10.2.0",
+        "cssnano": "^10.3.0",
         "emoji-regex": "^11.0.0",
         "epub-gen-memory": "^1.1.2",
         "fuse.js": "^7.5.0",
         "mrmime": "^2.0.1",
-        "node-html-parser": "^9.0.22",
+        "node-html-parser": "^9.0.25",
         "path-data-parser": "^0.1.0",
         "postcss": "^8.5.35",
         "postcss-reporter": "^7.1.0",
@@ -84,7 +84,7 @@
         "satteri": "^0.12.0",
         "svgo": "^4.1.0",
         "typescript": "^6.0.3",
-        "vite": "^8.4.5",
+        "vite": "^8.4.6",
         "voronoi": "^1.0.0"
     },
     "peerDependencies": {
