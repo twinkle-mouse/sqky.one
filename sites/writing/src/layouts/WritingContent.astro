@@ -146,6 +146,9 @@ const { Content, headings } = renderResult;
                     & #content > section:nth-of-type(#{$i}) {
                         --display-override: unset;
                     }
+                    & #chapter-list > li:not([data-chapter="#{$i}"]) a {
+                        color: var(--linkDisabledColor);
+                    }
                 }
             }
 
