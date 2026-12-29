@@ -145,6 +145,7 @@ export const semanticColorsDark = {
     textColor: babypink100,
     linkColor: grass200,
     linkHoverColor: grass500,
+    linkDisabledColor: grass800,
     headingColor: lavender300,
     smallColor: slate300,
     codeBgColor: slate800,
