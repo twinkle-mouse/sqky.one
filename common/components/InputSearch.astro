@@ -118,12 +118,7 @@ const { target, ...props } = Astro.props;
             onSearchChanged();
         }
 
-        searchInput.addEventListener("input", () => {
-            updateSearch();
-        });
-
-        document.addEventListener("DOMContentLoaded", () => {
-            updateSearch();
-        });
+        searchInput.addEventListener("input", updateSearch);
+        document.addEventListener("DOMContentLoaded", updateSearch);
     }
 </script>

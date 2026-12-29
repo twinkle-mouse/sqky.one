@@ -65,6 +65,6 @@ import { customPronounFlag, pronouns } from "./cases/util";
             }
         }
         element.addEventListener("input", changed);
-        changed();
+        document.addEventListener("DOMContentLoaded", changed);
     }
 </script>
