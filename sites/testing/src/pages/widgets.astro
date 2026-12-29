@@ -7,6 +7,7 @@ import InputRadio from "@sqky-one/common/components/InputRadio.astro";
 import InputSearch from "@sqky-one/common/components/InputSearch.astro";
 import InputText from "@sqky-one/common/components/InputText.astro";
 import PublicTextFile from "@sqky-one/common/components/PublicTextFile.astro";
+import Select from "@sqky-one/common/components/Select.astro";
 import LargeSection from "@sqky-one/common/layouts/LargeSection.astro";
 import Section from "@sqky-one/common/layouts/Section.astro";
 import TestingPage from "@sqky-one/testing/layouts/TestingPage.astro";
@@ -30,9 +31,11 @@ import WritingSection from "@sqky-one/writing/layouts/WritingSection.astro";
                     <button id="test-button">Submit</button>
                 </div>
                 <div>
-                    <InputSearch name="test-search-input" id="test-search-input" target="test-search-input-target" shouldSaveValue>
-                        Search Input Lalala
-                    </InputSearch>
+                    <p>
+                        <InputSearch name="test-search-input" id="test-search-input" target="test-search-input-target" shouldSaveValue>
+                            Search Input Lalala
+                        </InputSearch>
+                    </p>
                     <ul id="test-search-input-target">
                         <li data-search-value="meow">meow</li>
                         <li data-search-value="woof">woof</li>
@@ -41,37 +44,86 @@ import WritingSection from "@sqky-one/writing/layouts/WritingSection.astro";
                     </ul>
                 </div>
                 <div>
-                    <InputText id="test-text-input">Text Input Lalala</InputText>
+                    <p>
+                        <InputText id="test-text-input">Text Input Lalala</InputText>
+                    </p>
                 </div>
                 <div>
-                    <InputNumeric id="test-numeric-input" min="12" max="28">
-                        Numeric Input Lalala
-                    </InputNumeric>
+                    <p>
+                        <InputNumeric id="test-numeric-input" min="12" max="28">
+                            Numeric Input Lalala
+                        </InputNumeric>
+                    </p>
                 </div>
                 <div>
-                    <InputCheckbox id="test-checkbox1">Foobar</InputCheckbox>
-                    <InputCheckbox id="test-checkbox2" checked>
-                        Barfoo
-                    </InputCheckbox>
+                    <ul>
+                        <li>
+                            <InputCheckbox id="test-checkbox1">Foobar</InputCheckbox>
+                        </li>
+                        <li>
+                            <InputCheckbox id="test-checkbox2" checked>
+                                Barfoo
+                            </InputCheckbox>
+                        </li>
+                    </ul>
                 </div>
 
                 <div>
                     <span>Presets: </span>
-                    <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-unset" value="">
-                        Site Default
-                    </InputRadio>
-                    <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-ibm-plex-sans" value="var(--font-ibm-plex-sans)">
-                        IBM Plex Sans
-                    </InputRadio>
-                    <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-inter" value="var(--font-inter)">
-                        Inter
-                    </InputRadio>
-                    <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-noto-sans" value="var(--font-noto-sans)">
-                        Noto Sans
-                    </InputRadio>
-                    <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-roboto" value="var(--font-roboto)">
-                        Roboto
-                    </InputRadio>
+                    <ul>
+                        <li>
+                            <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-unset" value="">
+                                Site Default
+                            </InputRadio>
+                        </li>
+                        <li>
+                            <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-ibm-plex-sans" value="var(--font-ibm-plex-sans)">
+                                IBM Plex Sans
+                            </InputRadio>
+                        </li>
+                        <li>
+                            <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-inter" value="var(--font-inter)">
+                                Inter
+                            </InputRadio>
+                        </li>
+                        <li>
+                            <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-noto-sans" value="var(--font-noto-sans)">
+                                Noto Sans
+                            </InputRadio>
+                        </li>
+                        <li>
+                            <InputRadio name="controls-font-family-preset" id="controls-font-family-preset-roboto" value="var(--font-roboto)">
+                                Roboto
+                            </InputRadio>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p>
+                        <Select name="controls-font-family-preset" id="controls-font-family-preset">
+                            <Fragment slot="label">Presets:</Fragment>
+                            <option value="" hidden></option>
+                            <option value="unset" data-select-value="" selected>
+                                Site Default
+                            </option>
+                            <option value="ibm-plex-sans" data-select-value="var(--font-ibm-plex-sans)">
+                                IBM Plex Sans
+                            </option>
+                            <option value="inter" data-select-value="var(--font-inter)">
+                                Inter
+                            </option>
+                            <option value="noto-sans" data-select-value="var(--font-noto-sans)">
+                                Noto Sans
+                            </option>
+                            <option value="roboto" data-select-value="var(--font-roboto)">
+                                Roboto
+                            </option>
+                            <option value="atkinson-hyperlegible" data-select-value="var(--font-atkinson)">
+                                Atkinson Hyperlegible
+                            </option>
+                        </Select>
+                    </p>
                 </div>
 
                 <PublicTextFile src="pubkey.asc" summary="my PGP public key" />
