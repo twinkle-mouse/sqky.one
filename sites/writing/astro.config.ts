@@ -18,6 +18,9 @@ export const config = defineConfig({
             },
         }),
     ],
+    server: {
+        port: 4322,
+    },
 });
 
 export const markdownProcessor = satteri({

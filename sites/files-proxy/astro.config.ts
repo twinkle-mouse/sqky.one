@@ -11,6 +11,9 @@ export const config = defineConfig({
     adapter: node({
         mode: "standalone",
     }),
+    server: {
+        port: 4324,
+    },
 });
 
 export const markdownProcessor = satteri({

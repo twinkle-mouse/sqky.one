@@ -17,6 +17,9 @@ export const config = defineConfig({
         prefetchAll: false,
         defaultStrategy: "load",
     },
+    server: {
+        port: 4323,
+    },
 });
 
 export const markdownProcessor = satteri({

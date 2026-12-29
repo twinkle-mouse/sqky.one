@@ -8,6 +8,9 @@ import { defineConfig } from "astro/config";
 export const config = defineConfig({
     site: "https://sqky.one",
     integrations: [sitemap()],
+    server: {
+        port: 4321,
+    },
 });
 
 export const markdownProcessor = satteri({
