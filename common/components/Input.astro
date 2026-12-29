@@ -66,7 +66,6 @@ if (shouldSaveValue && !props.name) {
             cursor: pointer;
 
             padding-block: 0.2rem;
-            margin-right: 0.35rem;
         }
 
         input[type="#{$type}"]:hover,
@@ -97,11 +96,11 @@ if (shouldSaveValue && !props.name) {
 
         label:has(> input[type="#{$type}"]) {
             width: fit-content;
-            display: flex;
+            display: inline-flex;
             flex-direction: row;
             flex-wrap: wrap;
+            align-items: center;
             gap: 0.5em;
-            margin-block: 1em;
         }
 
         input[type="#{$type}"]:focus-visible {

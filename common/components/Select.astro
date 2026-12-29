@@ -32,7 +32,12 @@ if (shouldSaveValue && !props.name) {
 
 <style>
     label {
-        display: inline-block;
+        width: fit-content;
+        display: inline-flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5em;
     }
 
     label > span {
@@ -42,8 +47,6 @@ if (shouldSaveValue && !props.name) {
         font-family: var(--sans);
         text-decoration: underline solid 1px;
         text-underline-offset: 15%;
-
-        margin-right: 0.35rem;
 
         color: var(--buttonTextColor);
     }
