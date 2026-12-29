@@ -149,11 +149,13 @@ const { Content, headings } = renderResult;
                 }
             }
 
-            #content[data-collapse-manual-linebreaks="true"] {
-                white-space: normal;
+            body:has(#controls-layout-collapse-manual-linebreaks:checked) {
+                #content {
+                    white-space: normal;
+                }
             }
 
-            body[data-collapse-margins="true"] {
+            body:has(#controls-layout-collapse-margins:checked) {
                 #writing-entry {
                     padding: 0;
                     border: none;

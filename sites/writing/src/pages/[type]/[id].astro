@@ -265,7 +265,7 @@ const chapterDigits = Math.ceil(Math.log10(chapters.length));
             }
         }
 
-        body[data-force-mobile="true"] {
+        body:has(#controls-layout-force-mobile:checked) {
             .cover-art {
                 margin: 0;
 

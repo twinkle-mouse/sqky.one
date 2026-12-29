@@ -100,7 +100,7 @@ const pageLinks = (await Astro.slots.render("nav:page-links"))?.trim();
         }
     }
 
-    body[data-force-mobile="true"] {
+    body:has(#controls-layout-force-mobile:checked) {
         #nav {
             position: static;
 
@@ -114,7 +114,7 @@ const pageLinks = (await Astro.slots.render("nav:page-links"))?.trim();
         }
     }
 
-    body[data-remove-page-padding="true"] {
+    body:has(#controls-layout-remove-page-padding:checked) {
         #nav {
             margin-right: 10px;
         }
@@ -162,7 +162,7 @@ const pageLinks = (await Astro.slots.render("nav:page-links"))?.trim();
         }
     }
 
-    body[data-force-mobile="true"] {
+    body:has(#controls-layout-force-mobile:checked) {
         #nav-items {
             max-height: 100%;
 
@@ -310,13 +310,13 @@ const pageLinks = (await Astro.slots.render("nav:page-links"))?.trim();
         }
     }
 
-    body[data-force-mobile="true"] {
+    body:has(#controls-layout-force-mobile:checked) {
         .back-to-top {
             display: unset;
         }
     }
 
-    body[data-remove-page-padding="true"] {
+    body:has(#controls-layout-remove-page-padding:checked) {
         .back-to-top {
             margin-right: 0.2rem;
         }

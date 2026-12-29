@@ -181,20 +181,15 @@ ${colorsCss}
         <div id="popout-fakeroot"></div>
 
         <script>
-            const radioInputCache = new Map<string, HTMLInputElement[]>();
-            const selectOptionCache = new Map<string, HTMLOptionElement[]>();
+            import { inputSaveKey, saveInput, saveSelect, selectSaveKey } from "@sqky-one/common/lib/input-auto-restore";
 
             const inputs = document.querySelectorAll<HTMLInputElement>("input.input-auto-save-value");
             const selects = document.querySelectorAll<HTMLSelectElement>("select.select-auto-save-value");
 
             const restoredElements: (HTMLInputElement | HTMLSelectElement)[] = [];
 
-            window.__inputAutoSaveCurrentlyRestoringInputs = false;
-
             inputs.forEach((input) => {
-                const key = `input-${input.name}`;
-
-                const storedValue = window.localStorage.getItem(key);
+                const storedValue = window.localStorage.getItem(inputSaveKey(input));
                 if (storedValue) {
                     switch (input.type) {
                         case "number":
@@ -219,58 +214,16 @@ ${colorsCss}
                 }
 
                 input.addEventListener("change", () => {
-                    if (window.__inputAutoSaveCurrentlyRestoringInputs) return;
-
-                    switch (input.type) {
-                        case "number":
-                        case "color":
-                        case "date":
-                        case "search":
-                        case "text":
-                        case "time":
-                            if (input.value) {
-                                window.localStorage.setItem(key, input.value);
-                            } else {
-                                window.localStorage.removeItem(key);
-                            }
-                            break;
-                        case "checkbox":
-                            if (input.checked) {
-                                window.localStorage.setItem(key, "true");
-                            } else {
-                                window.localStorage.removeItem(key);
-                            }
-                            break;
-                        case "radio":
-                            if (input.checked) {
-                                window.localStorage.setItem(key, input.id);
-                            } else {
-                                if (radioInputCache.get(input.name) == undefined) {
-                                    radioInputCache.set(input.name, [...document.querySelectorAll<HTMLInputElement>(`input[name="${input.name}"]`)]);
-                                }
-
-                                if (radioInputCache.get(input.name)!.every((e) => !e.checked)) {
-                                    window.localStorage.removeItem(key);
-                                }
-                            }
-                            break;
-                        default:
-                            throw Error(`Unhandled input type ${input.type}`);
-                    }
+                    saveInput(input);
                 });
             });
 
             selects.forEach((select) => {
-                const key = `select-${select.name}`;
-                if (selectOptionCache.get(select.name) == undefined) {
-                    selectOptionCache.set(select.name, [...select.querySelectorAll<HTMLOptionElement>("& > option")]);
-                }
-
-                const storedValue = window.localStorage.getItem(key);
+                const storedValue = window.localStorage.getItem(selectSaveKey(select));
                 if (storedValue) {
                     const selectedValues = new Set(JSON.parse(storedValue) as string[]);
 
-                    selectOptionCache.get(select.name)!.forEach((option) => {
+                    select.querySelectorAll<HTMLOptionElement>("& > option").forEach((option) => {
                         if (selectedValues.has(option.value)) {
                             option.selected = true;
                         }
@@ -280,25 +233,13 @@ ${colorsCss}
                 }
 
                 select.addEventListener("change", () => {
-                    if (window.__inputAutoSaveCurrentlyRestoringInputs) return;
-
-                    const selectedValues = [...(select.selectedOptions || [])].map((option) => option.value);
-                    if (selectedValues.length == 0 || (selectedValues.length == 1 && !selectedValues[0])) {
-                        window.localStorage.removeItem(key);
-                    } else {
-                        window.localStorage.setItem(key, JSON.stringify(selectedValues));
-                    }
+                    saveSelect(select);
                 });
             });
 
-            window.__inputAutoSaveCurrentlyRestoringInputs = true;
-            restoredElements.forEach((input) => {
-                input.dispatchEvent(new InputEvent("change"));
-            });
-
-            // wait another frame because listeners could dispatch events too when "change" is fired
-            window.requestAnimationFrame(() => {
-                window.__inputAutoSaveCurrentlyRestoringInputs = false;
+            document.addEventListener("DOMContentLoaded", () => {
+                inputs.forEach(saveInput);
+                selects.forEach(saveSelect);
             });
         </script>
     </body>
@@ -338,7 +279,7 @@ ${colorsCss}
         }
     }
 
-    body[data-force-mobile="true"] {
+    body:has(#controls-layout-force-mobile:checked) {
         #site {
             flex-direction: column;
         }
@@ -348,7 +289,7 @@ ${colorsCss}
         }
     }
 
-    body[data-remove-page-padding="true"] {
+    body:has(#controls-layout-remove-page-padding:checked) {
         #site {
             /* unfortunately, i do need at least some space to have borders still look nice and not absolutely clipped or crammed. */
             /* this is the absolute minimum amount of padding possible */

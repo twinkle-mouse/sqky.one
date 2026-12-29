@@ -251,6 +251,8 @@ const { showExample = false, class: cls, ...props } = Astro.props;
 </style>
 
 <script>
+    import { saveInput, saveSelect } from "@sqky-one/common/lib/input-auto-restore";
+
     const presetChanged = (preset: HTMLSelectElement, custom: HTMLInputElement, modify: (value: string) => void) => {
         if (preset.selectedOptions) {
             const selected = preset.selectedOptions[0];
@@ -260,6 +262,7 @@ const { showExample = false, class: cls, ...props } = Astro.props;
                     custom.value = "";
                     custom.dispatchEvent(new InputEvent("change"));
                 }
+
                 window.requestAnimationFrame(() => {
                     modify(selected.dataset.selectValue ?? "");
                 });
@@ -310,36 +313,38 @@ const { showExample = false, class: cls, ...props } = Astro.props;
         const modify = (value: string) => {
             content.style.fontFamily = value;
         };
+        const modifyPreset = modify;
+        const modifyCustom = modify;
+
+        preset.addEventListener("change", () => presetChanged(preset, custom, modifyPreset));
+        custom.addEventListener("change", () => customChanged(custom, preset, blankOption, defaultOption, modifyCustom));
 
         {
-            preset.addEventListener("change", () => presetChanged(preset, custom, modify));
-        }
-
-        {
-            custom.addEventListener("change", () => {
-                customChanged(custom, preset, blankOption, defaultOption, modify);
-            });
-        }
-
-        const migrateRadioInput = (value: string) => {
-            for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
-                if (`controls-font-family-preset-${option.value}` == value) {
-                    option.selected = true;
-                    window.requestAnimationFrame(() => preset.dispatchEvent(new InputEvent("change")));
-                } else {
-                    option.selected = false;
+            const migrateRadioInput = (value: string) => {
+                for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
+                    if (`controls-font-family-preset-${option.value}` == value) {
+                        option.selected = true;
+                    } else {
+                        option.selected = false;
+                    }
                 }
-            }
-        };
 
-        document.addEventListener("DOMContentLoaded", () => {
+                saveSelect(preset);
+            };
+
+            const migrateTextInput = (value: string) => {
+                custom.value = value;
+
+                saveInput(custom);
+            };
+
             migrateOldKey("font-family-preset", migrateRadioInput);
             migrateOldKey("input-controls-font-family-preset", migrateRadioInput);
-            migrateOldKey("font-family-custom", (value) => {
-                custom.value = value;
-                window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
-            });
-        });
+            migrateOldKey("font-family-custom", migrateTextInput);
+        }
+
+        presetChanged(preset, custom, modifyPreset);
+        customChanged(custom, preset, blankOption, defaultOption, modifyCustom);
     }
 
     /* font size */
@@ -350,46 +355,47 @@ const { showExample = false, class: cls, ...props } = Astro.props;
         const defaultOption = preset.querySelector<HTMLOptionElement>(`& > option[value="unset"]`)!;
         const custom = document.querySelector<HTMLInputElement>(`input[name="controls-font-size-custom"]`)!;
 
-        {
-            const modify = (value: string) => {
-                content.style.fontSize = value;
+        const modifyPreset = (value: string) => {
+            content.style.fontSize = value;
 
-                const fontSize = window.getComputedStyle(content).fontSize.replace("px", "");
-                custom.defaultValue = fontSize;
-                custom.value = fontSize;
-            };
-
-            preset.addEventListener("change", () => presetChanged(preset, custom, modify));
-        }
-
-        {
-            const modify = (value: string) => {
-                content.style.fontSize = `${value}px`;
-            };
-            custom.addEventListener("change", () => {
-                customChanged(custom, preset, blankOption, defaultOption, modify);
-            });
-        }
-
-        const migrateRadioInput = (value: string) => {
-            for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
-                if (`controls-font-size-preset-${option.value}` == value) {
-                    option.selected = true;
-                    window.requestAnimationFrame(() => preset.dispatchEvent(new InputEvent("change")));
-                } else {
-                    option.selected = false;
-                }
-            }
+            const fontSize = window.getComputedStyle(content).fontSize.replace("px", "");
+            custom.defaultValue = fontSize;
+            custom.value = fontSize;
         };
 
-        document.addEventListener("DOMContentLoaded", () => {
+        const modifyCustom = (value: string) => {
+            content.style.fontSize = `${value}px`;
+        };
+
+        preset.addEventListener("change", () => presetChanged(preset, custom, modifyPreset));
+        custom.addEventListener("change", () => customChanged(custom, preset, blankOption, defaultOption, modifyCustom));
+
+        {
+            const migrateRadioInput = (value: string) => {
+                for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
+                    if (`controls-font-size-preset-${option.value}` == value) {
+                        option.selected = true;
+                    } else {
+                        option.selected = false;
+                    }
+                }
+
+                saveSelect(preset);
+            };
+
+            const migrateTextInput = (value: string) => {
+                custom.value = value;
+
+                saveInput(custom);
+            };
+
             migrateOldKey("font-size-preset", migrateRadioInput);
             migrateOldKey("input-controls-font-size-preset", migrateRadioInput);
-            migrateOldKey("font-size-pixels", (value) => {
-                custom.value = value;
-                window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
-            });
-        });
+            migrateOldKey("font-size-pixels", migrateTextInput);
+        }
+
+        presetChanged(preset, custom, modifyPreset);
+        customChanged(custom, preset, blankOption, defaultOption, modifyCustom);
     }
 
     /* line height */
@@ -400,106 +406,71 @@ const { showExample = false, class: cls, ...props } = Astro.props;
         const defaultOption = preset.querySelector<HTMLOptionElement>(`& > option[value="unset"]`)!;
         const custom = document.querySelector<HTMLInputElement>(`input[name="controls-line-height-custom"]`)!;
 
-        {
-            const modify = (value: string) => {
-                content.style.lineHeight = value;
+        const modifyPreset = (value: string) => {
+            content.style.lineHeight = value;
 
-                const fontSize = Number.parseFloat(window.getComputedStyle(content).fontSize.replace("px", ""));
-                const lineHeight = (
-                    Math.floor((100.0 * Number.parseFloat(window.getComputedStyle(content).lineHeight.replace("px", ""))) / fontSize) / 100.0
-                ).toString();
-                custom.defaultValue = lineHeight;
-                custom.value = lineHeight;
-            };
-
-            preset.addEventListener("change", () => presetChanged(preset, custom, modify));
-        }
-
-        {
-            const modify = (value: string) => {
-                content.style.lineHeight = value;
-            };
-            custom.addEventListener("change", () => {
-                customChanged(custom, preset, blankOption, defaultOption, modify);
-            });
-        }
-
-        const migrateRadioInput = (value: string) => {
-            for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
-                if (`controls-line-height-preset-${option.value}` == value) {
-                    option.selected = true;
-                    window.requestAnimationFrame(() => preset.dispatchEvent(new InputEvent("change")));
-                } else {
-                    option.selected = false;
-                }
-            }
+            const fontSize = Number.parseFloat(window.getComputedStyle(content).fontSize.replace("px", ""));
+            const lineHeight = (
+                Math.floor((100.0 * Number.parseFloat(window.getComputedStyle(content).lineHeight.replace("px", ""))) / fontSize) / 100.0
+            ).toString();
+            custom.defaultValue = lineHeight;
+            custom.value = lineHeight;
         };
 
-        document.addEventListener("DOMContentLoaded", () => {
+        const modifyCustom = (value: string) => {
+            content.style.lineHeight = value;
+        };
+
+        preset.addEventListener("change", () => presetChanged(preset, custom, modifyPreset));
+        custom.addEventListener("change", () => customChanged(custom, preset, blankOption, defaultOption, modifyCustom));
+
+        {
+            const migrateRadioInput = (value: string) => {
+                for (const option of preset.querySelectorAll<HTMLOptionElement>("& > option")) {
+                    if (`controls-line-height-preset-${option.value}` == value) {
+                        option.selected = true;
+                    } else {
+                        option.selected = false;
+                    }
+                }
+
+                saveSelect(preset);
+            };
+
+            const migrateTextInput = (value: string) => {
+                custom.value = value;
+
+                saveInput(custom);
+            };
+
             migrateOldKey("line-height-preset", migrateRadioInput);
             migrateOldKey("input-controls-line-height-preset", migrateRadioInput);
-            migrateOldKey("line-height-em", (value) => {
-                custom.value = value;
-                window.requestAnimationFrame(() => custom.dispatchEvent(new InputEvent("change")));
-            });
-        });
+            migrateOldKey("line-height-em", migrateTextInput);
+        }
+
+        presetChanged(preset, custom, modifyPreset);
+        customChanged(custom, preset, blankOption, defaultOption, modifyCustom);
     }
 
     /* layout stuffs */
     {
-        const content = document.getElementById("content")!;
+        const toMigrate: [string, string[]][] = [
+            ["controls-layout-collapse-manual-linebreaks", ["collapse-manual-linebreaks"]],
+            ["controls-layout-force-mobile", ["force-mobile"]],
+            ["controls-layout-remove-page-padding", ["remove-page-padding"]],
+            ["controls-layout-collapse-margins", ["collapse-margins"]],
+        ];
 
-        {
-            const e = document.getElementById("controls-layout-collapse-manual-linebreaks")! as HTMLInputElement;
-            e.addEventListener("change", () => {
-                content.dataset.collapseManualLinebreaks = e.checked.toString();
-            });
+        for (const [id, oldKeys] of toMigrate) {
+            const e = document.getElementById(id)! as HTMLInputElement;
 
-            document.addEventListener("DOMContentLoaded", () => {
-                migrateOldKey("collapse-manual-linebreaks", (value) => {
+            for (const key of oldKeys) {
+                migrateOldKey(key, (value) => {
                     e.checked = value == "true";
-                    window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
-                });
-            });
-        }
-        {
-            const e = document.getElementById("controls-layout-force-mobile")! as HTMLInputElement;
-            e.addEventListener("change", () => {
-                document.body.dataset.forceMobile = e.checked.toString();
-            });
 
-            document.addEventListener("DOMContentLoaded", () => {
-                migrateOldKey("force-mobile", (value) => {
-                    e.checked = value == "true";
-                    window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
+                    saveInput(e);
                 });
-            });
-        }
-        {
-            const e = document.getElementById("controls-layout-remove-page-padding")! as HTMLInputElement;
-            e.addEventListener("change", () => {
-                document.body.dataset.removePagePadding = e.checked.toString();
-            });
-
-            document.addEventListener("DOMContentLoaded", () => {
-                migrateOldKey("remove-page-padding", (value) => {
-                    e.checked = value == "true";
-                    window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
-                });
-            });
-        }
-        {
-            const e = document.getElementById("controls-layout-collapse-margins")! as HTMLInputElement;
-            e.addEventListener("change", () => {
-                document.body.dataset.collapseMargins = e.checked.toString();
-            });
-
-            document.addEventListener("DOMContentLoaded", () => {
-                migrateOldKey("collapse-margins", (value) => {
-                    e.checked = value == "true";
-                    window.requestAnimationFrame(() => e.dispatchEvent(new InputEvent("change")));
-                });
-            });
+            }
         }
     }
 </script>
