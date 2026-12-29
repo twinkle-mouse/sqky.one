@@ -136,13 +136,15 @@ const chapterDigits = Math.ceil(Math.log10(chapters.length));
                     <i>Table of Contents</i>
                 </h2>
 
-                <p>Below is a list of chapters, and their subchapters.</p>
-
-                {chapters.length > 2 && (
-                    <p>
-                        And with the selection dropdown below the list, you can also view the writing <em>chapter by chapter</em>.
-                    </p>
-                )}
+                <p>
+                    <i>Below is a list of chapters and their subchapters.</i>
+                    <br />
+                    {chapters.length > 2 && (
+                        <i>
+                            With the selection dropdown below the list, you can also view the writing <em>chapter by chapter</em>.
+                        </i>
+                    )}
+                </p>
 
                 <Details summary="Chapter List">
                     <div>
